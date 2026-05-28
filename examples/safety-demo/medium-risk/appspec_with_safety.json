@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "name": "一个带相机拍照和位置标记的旅行日记",
+  "app": {
+    "display_name": "一个带相机拍照和位置标记的旅行日记",
+    "category": "lifestyle",
+    "template": "single_tool_utility",
+    "platforms": [
+      "android"
+    ],
+    "bundle_id_hint": "com.example.一个带相机拍照和位置标记的旅行日记"
+  },
+  "user_value": "一个带相机拍照和位置标记的旅行日记",
+  "pages": [
+    {
+      "id": "home",
+      "title": "一个带相机拍照和位置标记的旅行日记",
+      "purpose": "主页: 一个带相机拍照和位置标记的旅行日记"
+    }
+  ],
+  "flows": [
+    {
+      "id": "main_flow",
+      "steps": [
+        "open_home",
+        "interact",
+        "see_result"
+      ]
+    }
+  ],
+  "permissions": [],
+  "assets": {
+    "icon": "required",
+    "launch_image": "required",
+    "screenshots_min": 3
+  },
+  "store_metadata": {
+    "short_description": "一个带相机拍照和位置标记的旅行日记",
+    "privacy_notes": "No account required. No tracking. Minimal data collection."
+  },
+  "acceptance": [
+    "app builds an APK without errors",
+    "APK opens to home screen",
+    "core user flow completes successfully"
+  ],
+  "safety_review": {
+    "risk_level": "medium",
+    "risk_categories": [
+      "privacy_permissions_data"
+    ],
+    "matched_kb_refs": [
+      {
+        "kb_id": "ent-biz-FB38",
+        "title": "App Store permission-scope-audit",
+        "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-permission-scope-audit-fb38cd15.md"
+      }
+    ],
+    "required_checks": [
+      "permissions-match-usage"
+    ],
+    "manual_review_required": false,
+    "blockers": [],
+    "permission_guidance": "Ensure usage description declared for features related to 'App Store permission-scope-audit'; required check: permissions-match-usage"
+  }
+}

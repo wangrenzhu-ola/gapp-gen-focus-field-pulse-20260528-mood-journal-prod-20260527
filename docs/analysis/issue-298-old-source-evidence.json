@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0",
+  "story": "wangrenzhu-ola/ai-infra-demand-pool#298",
+  "title": "Old autoByA and GCW archival evidence for PackagePipeline matrix",
+  "canonical_matrix": "docs/analysis/issue-298-package-pipeline-matrix.md",
+  "artifact_role": "derived_old_evidence_only",
+  "retrieved_at": "2026-05-19T08:10:16Z",
+  "non_execution_statement": "Old autoByA source and GCW reports were inspected as untrusted archival reference data only; no old source scripts, package commands, build commands, signing commands, or generated app/package flows were executed.",
+  "old_source": {
+    "repository_url": "https://github.com/zjyzhj/autoByA.git",
+    "branch": "codex/multi-protocol-support",
+    "commit": "6f5740f8b8611331c7c26d9b53dcfe16a6437359",
+    "retrieval_method": "git ls-remote plus read-only shallow clone to /tmp/autoByA-6f5740f8-full",
+    "execution_allowed": false
+  },
+  "gcw_reports": [
+    {
+      "run": "gcw-ai-infra-demand-pool-issue-290",
+      "local_path": "~/.hermes/runs/gcw/gcw-ai-infra-demand-pool-issue-290/reports/work.md",
+      "role": "old GCW work report provenance"
+    },
+    {
+      "run": "gcw-ai-infra-demand-pool-issue-290",
+      "local_path": "~/.hermes/runs/gcw/gcw-ai-infra-demand-pool-issue-290/reports/gh:plan.md",
+      "role": "old GCW plan/report provenance"
+    }
+  ],
+  "stable_enums": {
+    "reuse_verdict": [
+      "reuse_as_reference",
+      "rewrite_as_adapter",
+      "manual_sensitive_blocker",
+      "not_applicable",
+      "source_gap"
+    ],
+    "evidence_class": [
+      "archival_reference",
+      "gcw_report_reference",
+      "source_gap"
+    ]
+  },
+  "sensitive_redaction_policy": [
+    "Do not copy certificate identities, provisioning profile identifiers, team/account identifiers, App Store Connect account state, MFA, payment, cookies, CSRF tokens, or local secret paths from old evidence into public artifacts.",
+    "Rows that mention signing/certificates/profiles/ASC/payment are manual_sensitive_blocker rows and must remain non-executable until a later explicitly approved owner-reviewed story."
+  ],
+  "rows": [
+    {
+      "row_id": "old-flutter-project-scaffold",
+      "capability_area": "Flutter project/package",
+      "old_evidence": [
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/batch_project_creation_service.dart:18-58",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/batch_project_creation_service.dart:61-93",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/batch_project_creation_service.dart:142-224"
+      ],
+      "old_input": "Selected Feishu/Bitable rows plus detected columns for name, theme, description, logo, launch image, privacy policy, user agreement, and product code.",
+      "old_output": "Sanitized Dart package/project data map for downstream project generation.",
+      "dependencies_environment": "Requires source rows and optional image extractor; does not itself prove Flutter build success.",
+      "command_file_changes": "Archival reference to field extraction and package-name normalization only; no command should be replayed from this row.",
+      "failure_recovery": "Rows without a usable name are skipped; future adapter must emit per-row missing-field evidence rather than silently dropping rows.",
+      "acceptance_evidence": "Row-level extraction evidence with original-to-normalized name and required field presence.",
+      "sensitive_boundary": "Source field values may be private product data; public artifacts must not include raw row values.",
+      "evidence_class": "archival_reference",
+      "execution_allowed": false,
+      "owner_review_before_adapter": true,
+      "reuse_verdict": "rewrite_as_adapter",
+      "gap_reason": "Old extraction logic is useful as behavior reference, but PackagePipeline needs typed AppSpec/PackageProfile validation and redaction."
+    },
+    {
+      "row_id": "old-ios-workspace-podfile-preflight",
+      "capability_area": "Podfile/workspace",
+      "old_evidence": [
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_project_service.dart:1460-1503",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_project_service.dart:1522-1601",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_project_service.dart:1601-1665"
+      ],
+      "old_input": "Existing Flutter iOS directory, Generated.xcconfig/ephemeral config state, and Podfile presence.",
+      "old_output": "Ephemeral Flutter config fallback, Podfile creation fallback, then pod install attempt.",
+      "dependencies_environment": "Local writable iOS directory, CocoaPods, Flutter-generated config, build-lock discipline.",
+      "command_file_changes": "Creates/fills Flutter Generated xcconfig fallback and may create Podfile; attempts pod install.",
+      "failure_recovery": "Records missing/unwritable config and Podfile creation failure before returning.",
+      "acceptance_evidence": "Presence/readback of xcconfig, Podfile, pod install result, and sanitized logs.",
+      "sensitive_boundary": "No certificates/accounts involved, but local path details should be sanitized in shared reports.",
+      "evidence_class": "archival_reference",
+      "execution_allowed": false,
+      "owner_review_before_adapter": true,
+      "reuse_verdict": "rewrite_as_adapter",
+      "gap_reason": "PackagePipeline should reimplement as deterministic preflight with readback evidence instead of replaying old mutable workspace repair."
+    },
+    {
+      "row_id": "old-ios-platform-cleanup",
+      "capability_area": "iOS project surgery",
+      "old_evidence": [
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_project_service.dart:1728-1778",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_project_service.dart:1779-1827",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_xcode_build_service.dart:104-150"
+      ],
+      "old_input": "Runner.xcodeproj/project.pbxproj containing platform and target-device settings.",
+      "old_output": "iPhone/iOS-only supported platforms, device family normalization, macOS/Vision support removal, and launch-image compiler setting cleanup.",
+      "dependencies_environment": "Writable pbxproj with expected section structure.",
+      "command_file_changes": "String/regex mutation of project.pbxproj; this is archival evidence only.",
+      "failure_recovery": "Old xcode build service refuses write when expected pbxproj sections are absent.",
+      "acceptance_evidence": "Diff/readback proving supported platforms, device family, and removed macOS/Vision flags.",
+      "sensitive_boundary": "Project surgery must not touch signing/account fields in the same adapter step.",
+      "evidence_class": "archival_reference",
+      "execution_allowed": false,
+      "owner_review_before_adapter": true,
+      "reuse_verdict": "rewrite_as_adapter",
+      "gap_reason": "Old regex edits need a safer pbxproj-aware adapter and owner review before #292 implementation."
+    },
+    {
+      "row_id": "old-ios-plist-version-orientation",
+      "capability_area": "deployment target/versioning/orientation",
+      "old_evidence": [
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_project_service.dart:1990-2024",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_project_service.dart:2054-2072",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_project_service.dart:2218-2260"
+      ],
+      "old_input": "Info.plist plus default app version and deployment target configuration.",
+      "old_output": "Info.plist cleanup/orientation enforcement and default version/deployment target application.",
+      "dependencies_environment": "Writable Info.plist and project settings.",
+      "command_file_changes": "Mutates plist/project metadata; no old mutation should be replayed directly.",
+      "failure_recovery": "Logs skipped/missing Info.plist and failed version/deployment target setting.",
+      "acceptance_evidence": "Parsed plist and project settings readback after mutation.",
+      "sensitive_boundary": "No account operations; avoid copying local project paths.",
+      "evidence_class": "archival_reference",
+      "execution_allowed": false,
+      "owner_review_before_adapter": true,
+      "reuse_verdict": "rewrite_as_adapter",
+      "gap_reason": "Future adapter needs explicit platform/profile schema and deterministic plist validation."
+    },
+    {
+      "row_id": "old-appicon-launchimage-assets",
+      "capability_area": "AppIcon/LaunchImage/material pack",
+      "old_evidence": [
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_launch_screen_service.dart:60-89",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_launch_screen_service.dart:106-180"
+      ],
+      "old_input": "Operator/source-provided launch image and app icon image paths.",
+      "old_output": "LaunchImage imageset PNGs, Contents.json, AppIcon PNG sizes, and AppIcon Contents.json.",
+      "dependencies_environment": "Local image files and image resize tooling.",
+      "command_file_changes": "Writes asset catalog files under ios/Runner/Assets.xcassets.",
+      "failure_recovery": "Missing image files fail the step; output file existence is checked per generated icon.",
+      "acceptance_evidence": "Manifest of generated asset files with size/hash and contents-json readback.",
+      "sensitive_boundary": "Image assets can be private; public matrix should cite paths/behavior only, not embed assets.",
+      "evidence_class": "archival_reference",
+      "execution_allowed": false,
+      "owner_review_before_adapter": true,
+      "reuse_verdict": "rewrite_as_adapter",
+      "gap_reason": "Current Lingguang review-assets contract should own asset validation; old asset sizing is reference only."
+    },
+    {
+      "row_id": "old-storekit-debug-scheme",
+      "capability_area": "StoreKit/IAP",
+      "old_evidence": [
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_storekit_scheme_xml_service.dart:44-99",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_storekit_scheme_xml_service.dart:109-170",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_storekit_scheme_xml_service.dart:372-470",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:new_storeKit/demo_25_11_99.storekit:16-431"
+      ],
+      "old_input": "StoreKit configuration file path plus Runner xcscheme/workspace files.",
+      "old_output": "StoreKit attached to Debug LaunchAction, removed from Release/Profile/Archive actions, invalid references cleaned, product catalog reference present.",
+      "dependencies_environment": "Xcode scheme/workspace files and local .storekit catalog.",
+      "command_file_changes": "XML mutation of xcscheme and workspace StoreKit references.",
+      "failure_recovery": "Returns false on missing scheme or invalid relative path; cleanup removes stale StoreKit refs.",
+      "acceptance_evidence": "Scheme XML readback showing Debug-only StoreKit and no Release/Profile/Archive StoreKit references.",
+      "sensitive_boundary": "StoreKit sandbox/ASC/payment/product setup is sensitive; product identifiers and account sync details must be redacted or manually reviewed.",
+      "evidence_class": "archival_reference",
+      "execution_allowed": false,
+      "owner_review_before_adapter": true,
+      "reuse_verdict": "manual_sensitive_blocker",
+      "gap_reason": "Debug StoreKit file wiring can inform #292, but product/payment/ASC paths require manual owner review and cannot be automated here."
+    },
+    {
+      "row_id": "old-xcode-build-simulator-device",
+      "capability_area": "xcodebuild/build",
+      "old_evidence": [
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_xcode_build_service.dart:10-46",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_xcode_build_service.dart:47-83",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_project_service.dart:2728-2858"
+      ],
+      "old_input": "Runner.xcworkspace, scheme, configuration, destination, Flutter config-only sync state.",
+      "old_output": "xcodebuild build results for generic iOS or simulator and Flutter iOS config-only synchronization results.",
+      "dependencies_environment": "Local Xcode, Flutter, workspace, simulator/device toolchain.",
+      "command_file_changes": "Would run xcodebuild/flutter commands in old tool; in #298 this row is non-executable archival evidence only.",
+      "failure_recovery": "Throws/returns build failed on missing workspace or nonzero command result; future pipeline needs sanitized stdout/stderr evidence.",
+      "acceptance_evidence": "Command, args, exit code, sanitized logs, derived artifact paths, and no package/signing execution for this story.",
+      "sensitive_boundary": "Do not run IPA/archive/signing/certificate/ASC operations in #298.",
+      "evidence_class": "archival_reference",
+      "execution_allowed": false,
+      "owner_review_before_adapter": true,
+      "reuse_verdict": "rewrite_as_adapter",
+      "gap_reason": "Build invocation shape is useful, but current story forbids package builds and needs #292 adapter design first."
+    },
+    {
+      "row_id": "old-signing-export-options",
+      "capability_area": "signing/certificate/ASC",
+      "old_evidence": [
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:ios/Flutter/Debug.xcconfig:3-5",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:ios/Flutter/Release.xcconfig:3-5",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:ios/exportOptions.plist:5-12"
+      ],
+      "old_input": "Manual signing style, certificate identity, provisioning profile specifier, bundle id to provisioning profile mapping.",
+      "old_output": "Local signing/export configuration for Xcode archive/export.",
+      "dependencies_environment": "Local Apple developer certificate, provisioning profile, keychain, App Store Connect/account state.",
+      "command_file_changes": "Do not copy or execute; evidence anchors intentionally cite lines without reproducing secret-like values.",
+      "failure_recovery": "Future pipeline should block and request human evidence when signing prerequisites are unavailable.",
+      "acceptance_evidence": "Sanitized manual evidence checklist only; no certificate/profile/account identifiers in artifacts.",
+      "sensitive_boundary": "Manual sensitive blocker: certificates, provisioning profiles, ASC/account, MFA, payment, and signing are not automated or probed.",
+      "evidence_class": "archival_reference",
+      "execution_allowed": false,
+      "owner_review_before_adapter": true,
+      "reuse_verdict": "manual_sensitive_blocker",
+      "gap_reason": "Old repo contains signing/export config with sensitive local identifiers; #298 may only document the blocker and required manual evidence."
+    },
+    {
+      "row_id": "old-checkpoint-git-recovery",
+      "capability_area": "git/checkpoint/recovery",
+      "old_evidence": [
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_checkpoint_git_service.dart:16-47",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_checkpoint_git_service.dart:67-132",
+        "zjyzhj/autoByA@6f5740f8b8611331c7c26d9b53dcfe16a6437359:lib/services/autobuya_checkpoint_git_service.dart:155-210"
+      ],
+      "old_input": "Project path, Claude session id, checkpoint id, optional description, current git status.",
+      "old_output": "Checkpoint-to-git mapping JSON, checkpoint commit, and rewind result to mapped commit.",
+      "dependencies_environment": "Git repository and writable .claude mapping file.",
+      "command_file_changes": "Old behavior runs git add/commit/checkout; this artifact records behavior only and does not replay it.",
+      "failure_recovery": "No-change, git add failure, git commit failure, missing mapping, or checkout failure return false/error.",
+      "acceptance_evidence": "Checkpoint mapping file hash, commit hash, status before/after, and explicit rollback/readback record.",
+      "sensitive_boundary": "Checkpoint metadata may include private descriptions; redact before public backlink.",
+      "evidence_class": "archival_reference",
+      "execution_allowed": false,
+      "owner_review_before_adapter": true,
+      "reuse_verdict": "rewrite_as_adapter",
+      "gap_reason": "PackagePipeline needs durable, idempotent evidence-pack checkpoints rather than hidden .claude-only state."
+    },
+    {
+      "row_id": "old-gcw-report-provenance",
+      "capability_area": "GCW report provenance",
+      "old_evidence": [
+        "~/.hermes/runs/gcw/gcw-ai-infra-demand-pool-issue-290/reports/work.md:29-47",
+        "~/.hermes/runs/gcw/gcw-ai-infra-demand-pool-issue-290/reports/gh:plan.md:29-40"
+      ],
+      "old_input": "GCW source and work reports for issue #290/old autoByA PackageProfile discovery.",
+      "old_output": "Prior evidence anchors for Feishu/Bitable source, batch queue, direct fields, additional fields, manual surfaces, and failure modes.",
+      "dependencies_environment": "Local Hermes GCW report retention; reports are local provenance, not executable source.",
+      "command_file_changes": "No command/file mutation; report readback only.",
+      "failure_recovery": "If reports disappear, downstream matrix rows must be source_gap/source_unavailable rather than invented facts.",
+      "acceptance_evidence": "Report path, line anchors, and retrieval timestamp recorded in this artifact.",
+      "sensitive_boundary": "Do not copy cookies, CSRF, Feishu private IDs, or product row values from reports.",
+      "evidence_class": "gcw_report_reference",
+      "execution_allowed": false,
+      "owner_review_before_adapter": true,
+      "reuse_verdict": "reuse_as_reference",
+      "gap_reason": "Reports are valid provenance for story-level matrix rows but cannot substitute for current contract validation."
+    }
+  ]
+}

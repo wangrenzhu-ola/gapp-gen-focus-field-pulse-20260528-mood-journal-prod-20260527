@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "每日记账小工具帮用户追踪消费",
+  "app": {
+    "display_name": "每日记账小工具",
+    "category": "utility",
+    "template": "single_tool_utility",
+    "platforms": [
+      "android"
+    ],
+    "bundle_id_hint": "com.example.每日记账小工具帮用户追踪消费"
+  },
+  "user_value": "每日记账小工具，帮用户追踪消费",
+  "pages": [
+    {
+      "id": "home",
+      "title": "每日记账小工具",
+      "purpose": "主页: 每日记账小工具，帮用户追踪消费"
+    }
+  ],
+  "flows": [
+    {
+      "id": "main_flow",
+      "steps": [
+        "open_home",
+        "interact",
+        "see_result"
+      ]
+    }
+  ],
+  "permissions": [],
+  "assets": {
+    "icon": "required",
+    "launch_image": "required",
+    "screenshots_min": 3
+  },
+  "store_metadata": {
+    "short_description": "每日记账小工具，帮用户追踪消费",
+    "privacy_notes": "No account required. No tracking. Minimal data collection."
+  },
+  "acceptance": [
+    "app builds an APK without errors",
+    "APK opens to home screen",
+    "core user flow completes successfully"
+  ]
+}

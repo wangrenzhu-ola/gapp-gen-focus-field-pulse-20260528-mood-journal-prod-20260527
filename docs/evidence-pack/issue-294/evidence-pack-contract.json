@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "epic": "wangrenzhu-ola/ai-infra-demand-pool#294",
+  "parent_feature": "wangrenzhu-ola/ai-infra-demand-pool#296",
+  "title": "EvidencePack golden sample and old-tool parity contract",
+  "scope": "Contract-only design for golden sample categories, evidence schema, comparison dimensions, and human intervention minute recording. This artifact does not build, sign, upload, or publish real packages.",
+  "source_baseline": {
+    "legacy_repo": "zjyzhj/autoByA",
+    "legacy_commit": "6f5740f8b8611331c7c26d9b53dcfe16a6437359",
+    "supporting_artifacts": [
+      "docs/analysis/issue-299-gap-closeout/gap-closeout.json",
+      "docs/analysis/issue-298-package-pipeline-matrix.md",
+      "docs/learning-loop/issue-293/learning-loop-contract.json"
+    ]
+  },
+  "safety_boundaries": [
+    "no secrets, certificates, provisioning profiles, ASC/account, MFA, payment, real customer accounts, or production package execution",
+    "real archive/export/signing/upload steps are represented as blockers unless separately owner-authorized",
+    "manual intervention minutes count only human touch windows, not machine build, queue, install, simulator, or validation duration",
+    "public evidence must redact private product values, local secret paths, and account identifiers"
+  ],
+  "golden_sample_categories": [
+    {
+      "id": "GS-LIGHT-CONTENT",
+      "name": "Light content app",
+      "purpose": "Checks basic PackageProfile fields, metadata, generated project identity, app name/theme/description, and no special asset/IAP path.",
+      "minimum_evidence": [
+        "source_commit",
+        "profile_snapshot_hash",
+        "pipeline_gate_summary",
+        "metadata_comparison",
+        "blocker_summary",
+        "manual_intervention_windows"
+      ]
+    },
+    {
+      "id": "GS-UTILITY",
+      "name": "Utility/tool app",
+      "purpose": "Checks deterministic scaffold/config behavior for a simple utility package with platform policy and review asset expectations.",
+      "minimum_evidence": [
+        "source_commit",
+        "pipeline_gate_summary",
+        "bundle_version_comparison",
+        "config_or_build_log",
+        "manual_intervention_windows"
+      ]
+    },
+    {
+      "id": "GS-SUBSCRIPTION-IAP",
+      "name": "Subscription or IAP app",
+      "purpose": "Checks StoreKit/IAP contract and debug-only scheme evidence while keeping paid products, ASC, account, and payment validation as manual blockers.",
+      "minimum_evidence": [
+        "storekit_contract_comparison",
+        "sensitive_blocker_summary",
+        "scheme_policy_readback_or_blocker",
+        "manual_intervention_windows"
+      ]
+    },
+    {
+      "id": "GS-ASSET-HEAVY",
+      "name": "Asset-heavy/material app",
+      "purpose": "Checks icon, launch image, screenshots, material pack provenance, hashes, and missing-asset blocker behavior.",
+      "minimum_evidence": [
+        "asset_manifest_hashes",
+        "icon_launch_comparison",
+        "screenshot_or_material_interface_comparison",
+        "asset_license_or_missing_blockers",
+        "manual_intervention_windows"
+      ]
+    },
+    {
+      "id": "GS-BOUNDARY-FAILURE",
+      "name": "Boundary/failure sample",
+      "purpose": "Checks that missing fields, sensitive gates, toolchain gaps, or unsupported old-tool behavior produce explicit blockers instead of fabricated success.",
+      "minimum_evidence": [
+        "expected_blocker",
+        "observed_blocker",
+        "recovery_action",
+        "no_secret_public_evidence_check",
+        "manual_intervention_windows"
+      ]
+    }
+  ],
+  "comparison_dimensions": [
+    {
+      "id": "source_commit",
+      "description": "Source repository, commit/checkpoint, profile contract version, and pipeline contract version.",
+      "result_values": ["match", "mismatch", "blocked", "not_applicable"]
+    },
+    {
+      "id": "build_or_config_log",
+      "description": "Sanitized command/config/build logs or explicit blocker. For this scope, package/archive/signing execution is not required.",
+      "result_values": ["match", "mismatch", "blocked", "not_run"]
+    },
+    {
+      "id": "bundle_version",
+      "description": "Bundle id/name/version/build/deployment target requested vs observed readback or blocker.",
+      "result_values": ["match", "mismatch", "blocked", "not_applicable"]
+    },
+    {
+      "id": "icon_launch_assets",
+      "description": "Icon and launch image specs, asset hashes, generated/readback status, and missing/provenance blockers.",
+      "result_values": ["match", "mismatch", "blocked", "not_applicable"]
+    },
+    {
+      "id": "storekit_iap",
+      "description": "StoreKit/IAP contract, product count/reference, debug-only scheme binding, and paid/account validation blockers.",
+      "result_values": ["match", "mismatch", "blocked", "not_applicable"]
+    },
+    {
+      "id": "metadata_listing",
+      "description": "App name, description, policy/user agreement links, screenshots/material interfaces, and store metadata contract coverage.",
+      "result_values": ["match", "mismatch", "blocked", "not_applicable"]
+    },
+    {
+      "id": "failure_recovery",
+      "description": "Expected blocker/recovery state for missing fields, unsupported source shapes, toolchain gaps, or sensitive operations.",
+      "result_values": ["match", "mismatch", "blocked", "not_applicable"]
+    },
+    {
+      "id": "manual_intervention_minutes",
+      "description": "Human-only touch windows compared with the single-package manual intervention budget; machine time is excluded.",
+      "result_values": ["within_budget", "over_budget", "blocked", "not_recorded"]
+    }
+  ],
+  "evidence_pack_schema": {
+    "required_fields": [
+      "evidence_pack_id",
+      "sample_id",
+      "sample_category_id",
+      "package_profile_ref",
+      "package_pipeline_ref",
+      "source_refs",
+      "artifact_refs",
+      "comparison_results",
+      "manual_intervention_windows",
+      "blockers",
+      "overall_result",
+      "created_at"
+    ],
+    "fields": {
+      "evidence_pack_id": "Stable ID, e.g. EPACK-YYYYMMDD-sample-slug.",
+      "sample_id": "Golden sample ID selected from the category catalog.",
+      "sample_category_id": "One of golden_sample_categories[].id.",
+      "package_profile_ref": "Profile contract/artifact hash or blocker; do not embed private product data in public comments.",
+      "package_pipeline_ref": "Pipeline contract version and stage evidence refs.",
+      "source_refs": "Source repo/commit/checkpoint refs and old-tool baseline refs when available.",
+      "artifact_refs": "Sanitized paths/hashes for logs, reports, screenshots, asset manifests, config readbacks, or blockers.",
+      "comparison_results": "Array keyed by comparison_dimensions[].id with expected, observed, result, and evidence_ref.",
+      "manual_intervention_windows": "Array of human-only windows with actor role, reason, started_at, ended_at, minutes, excluded_machine_time, and evidence_ref.",
+      "blockers": "Non-secret blockers with owner, issue/gate, impact, and next action.",
+      "overall_result": "pass, fail, blocked, or not_run.",
+      "created_at": "ISO-8601 timestamp."
+    }
+  },
+  "manual_intervention_policy": {
+    "single_package_budget_minutes": 30,
+    "counted_as_manual": [
+      "operator chooses source rows or config",
+      "operator maps assets or reviews missing-asset blockers",
+      "operator reviews sensitive blocker evidence",
+      "operator approves a learning rule or replay outcome"
+    ],
+    "excluded_from_manual_minutes": [
+      "machine queue wait time",
+      "Flutter/Xcode/Gradle build duration",
+      "simulator or device startup time",
+      "automated validation or screenshot collection time",
+      "network/download/cache time"
+    ],
+    "required_window_fields": [
+      "window_id",
+      "actor_role",
+      "reason",
+      "started_at",
+      "ended_at",
+      "minutes",
+      "excluded_machine_time",
+      "evidence_ref"
+    ],
+    "acceptance_rule": "A claim such as manual <=30min is valid only when all human intervention windows are recorded and summed; do not substitute end-to-end wall clock or machine runtime."
+  },
+  "acceptance_gates": [
+    "Golden sample category catalog includes light content, utility, subscription/IAP, asset-heavy, and boundary/failure samples.",
+    "EvidencePack schema includes source refs, artifact refs, comparison results, manual intervention windows, blockers, and overall result.",
+    "Comparison dimensions cover source commit, build/config log, bundle/version, icon/launch, StoreKit/IAP, metadata/listing, failure recovery, and manual minutes.",
+    "Manual intervention policy separates human touch time from machine runtime and requires per-window evidence.",
+    "Sensitive signing/ASC/payment/account work is recorded as a blocker unless separately owner-authorized."
+  ]
+}

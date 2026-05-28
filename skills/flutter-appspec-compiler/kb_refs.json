@@ -1,0 +1,258 @@
+[
+  {
+    "kb_id": "ent-biz-50B8",
+    "title": "App Store account-deletion-check",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-account-deletion-check-50b87bed.md",
+    "category": "privacy_permissions_data",
+    "detection_keywords": ["account", "login", "sign up", "register", "注册", "登录", "账号", "账户"],
+    "required_check": "account-deletion-flow-present"
+  },
+  {
+    "kb_id": "ent-biz-5D6B",
+    "title": "App Store age-rating-accuracy",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-age-rating-accuracy-5d6b4d84.md",
+    "category": "metadata_misleading",
+    "detection_keywords": ["age", "mature", "adult", "violence", "gambling", "年龄", "暴力", "赌博"],
+    "required_check": "age-rating-matches-content"
+  },
+  {
+    "kb_id": "ent-biz-F66A",
+    "title": "App Store ai-data-disclosure",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-ai-data-disclosure-f66a394b.md",
+    "category": "privacy_permissions_data",
+    "detection_keywords": ["ai", "machine learning", "model", "gpt", "llm", "人工智能", "机器学习", "大模型"],
+    "required_check": "ai-data-usage-disclosed"
+  },
+  {
+    "kb_id": "ent-biz-B06781E2",
+    "title": "App Store app-completeness-check",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-app-completeness-check-b06781e2.md",
+    "category": "quality_completeness_stability",
+    "detection_keywords": ["placeholder", "coming soon", "under construction", "beta", "test", "占位", "敬请期待"],
+    "required_check": "no-placeholder-content"
+  },
+  {
+    "kb_id": "ent-biz-EC61",
+    "title": "App Store app-name-compliance",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-app-name-compliance-ec619dc1.md",
+    "category": "metadata_misleading",
+    "detection_keywords": ["name", "title", "brand", "trademark", "名称", "品牌", "商标"],
+    "required_check": "app-name-no-misleading-terms"
+  },
+  {
+    "kb_id": "ent-biz-D4BD",
+    "title": "App Store att-framework-audit",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-att-framework-audit-d4bde867.md",
+    "category": "privacy_permissions_data",
+    "detection_keywords": ["tracking", "idfa", "advertising", "att", "跟踪", "广告", "追踪"],
+    "required_check": "att-prompt-before-tracking"
+  },
+  {
+    "kb_id": "ent-biz-63E3",
+    "title": "App Store background-execution-audit",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-background-execution-audit-63e38f3c.md",
+    "category": "quality_completeness_stability",
+    "detection_keywords": ["background", "location", "audio", "voip", "download", "后台", "定位", "音频"],
+    "required_check": "background-mode-justified"
+  },
+  {
+    "kb_id": "ent-biz-5DAA",
+    "title": "App Store content-moderation-api",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-content-moderation-api-5daa0045.md",
+    "category": "ugc_content_safety",
+    "detection_keywords": ["ugc", "user generated", "content", "post", "upload", "share", "comment", "用户生成", "发布", "上传", "分享", "评论"],
+    "required_check": "content-moderation-active"
+  },
+  {
+    "kb_id": "ent-biz-F972",
+    "title": "App Store crash-risk-audit",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-crash-risk-audit-f9725282.md",
+    "category": "quality_completeness_stability",
+    "detection_keywords": ["crash", "stability", "error", "崩溃", "稳定", "闪退"],
+    "required_check": "no-critical-crash-paths"
+  },
+  {
+    "kb_id": "ent-biz-7C40",
+    "title": "App Store data-minimization-audit",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-data-minimization-audit-7c40a50c.md",
+    "category": "privacy_permissions_data",
+    "detection_keywords": ["data", "collect", "personal", "phone", "email", "数据", "收集", "个人", "手机", "邮箱"],
+    "required_check": "data-collection-minimized"
+  },
+  {
+    "kb_id": "ent-biz-0ABE",
+    "title": "App Store dynamic-type-support",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-dynamic-type-support-0abe46f7.md",
+    "category": "ui_ipad_accessibility",
+    "detection_keywords": ["accessibility", "font", "dynamic type", "text size", "无障碍", "字体", "辅助"],
+    "required_check": "dynamic-type-supported"
+  },
+  {
+    "kb_id": "ent-biz-27D4",
+    "title": "App Store iap-compliance",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-iap-compliance-27d4a017.md",
+    "category": "business_payment",
+    "detection_keywords": ["purchase", "buy", "pay", "subscription", "premium", "iap", "购买", "支付", "订阅", "会员", "付费"],
+    "required_check": "iap-storekit-integration"
+  },
+  {
+    "kb_id": "ent-biz-6FAA",
+    "title": "App Store ipad-layout-audit",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-ipad-layout-audit-6faafaa9.md",
+    "category": "ui_ipad_accessibility",
+    "detection_keywords": ["ipad", "tablet", "universal", "split view", "平板"],
+    "required_check": "ipad-layout-functional"
+  },
+  {
+    "kb_id": "ent-biz-8CF9",
+    "title": "App Store loot-box-disclosure",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-loot-box-disclosure-8cf9c32f.md",
+    "category": "business_payment",
+    "detection_keywords": ["loot box", "gacha", "random", "chance", "probability", "抽卡", "盲盒", "随机", "概率"],
+    "required_check": "loot-box-odds-disclosed"
+  },
+  {
+    "kb_id": "ent-biz-1B4E",
+    "title": "App Store metadata-accuracy",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-metadata-accuracy-1b4ee6af.md",
+    "category": "metadata_misleading",
+    "detection_keywords": ["description", "screenshot", "preview", "metadata", "描述", "截图", "预览"],
+    "required_check": "metadata-matches-functionality"
+  },
+  {
+    "kb_id": "ent-biz-BC85",
+    "title": "App Store orientation-support",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-orientation-support-bc85d104.md",
+    "category": "ui_ipad_accessibility",
+    "detection_keywords": ["orientation", "landscape", "portrait", "rotation", "横屏", "竖屏", "旋转"],
+    "required_check": "orientation-modes-declared"
+  },
+  {
+    "kb_id": "ent-biz-FB38",
+    "title": "App Store permission-scope-audit",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-permission-scope-audit-fb38cd15.md",
+    "category": "privacy_permissions_data",
+    "detection_keywords": ["permission", "camera", "microphone", "location", "photo", "contact", "权限", "相机", "麦克风", "位置", "照片", "通讯录"],
+    "required_check": "permissions-match-usage"
+  },
+  {
+    "kb_id": "ent-biz-E608",
+    "title": "App Store privacy-manifest-check",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-privacy-manifest-check-e608b197.md",
+    "category": "privacy_permissions_data",
+    "detection_keywords": ["privacy manifest", "required reason api", "nsuserdefaults", "隐私清单"],
+    "required_check": "privacy-manifest-present"
+  },
+  {
+    "kb_id": "ent-biz-AA95",
+    "title": "App Store privacy-policy-check",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-privacy-policy-check-aa950121.md",
+    "category": "privacy_permissions_data",
+    "detection_keywords": ["privacy policy", "privacy", "隐私政策", "隐私"],
+    "required_check": "privacy-policy-accessible"
+  },
+  {
+    "kb_id": "ent-biz-F736",
+    "title": "App Store private-api-audit",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-private-api-audit-f7365198.md",
+    "category": "quality_completeness_stability",
+    "detection_keywords": ["private api", "undocumented", "restricted", "私有api"],
+    "required_check": "no-private-api-usage"
+  },
+  {
+    "kb_id": "ent-biz-4512",
+    "title": "App Store push-notification-audit",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-push-notification-audit-451217c4.md",
+    "category": "privacy_permissions_data",
+    "detection_keywords": ["push", "notification", "alert", "推送", "通知", "提醒"],
+    "required_check": "push-permission-justified"
+  },
+  {
+    "kb_id": "ent-biz-A50A",
+    "title": "App Store request-timing-audit",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-request-timing-audit-a50a3480.md",
+    "category": "quality_completeness_stability",
+    "detection_keywords": ["timeout", "loading", "network", "request", "超时", "加载", "网络"],
+    "required_check": "request-timeout-handled"
+  },
+  {
+    "kb_id": "ent-biz-4754",
+    "title": "App Store review-readiness-check",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-review-readiness-check-4754538e.md",
+    "category": "quality_completeness_stability",
+    "detection_keywords": ["review", "submission", "app store", "提审", "审核", "上架"],
+    "required_check": "review-materials-complete"
+  },
+  {
+    "kb_id": "ent-biz-811F",
+    "title": "App Store review-request-audit",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-review-request-audit-811ff923.md",
+    "category": "rejection_case_search",
+    "detection_keywords": ["rejection", "appeal", "拒审", "申诉"],
+    "required_check": "review-notes-prepared"
+  },
+  {
+    "kb_id": "ent-biz-FF1D",
+    "title": "App Store safe-area-compliance",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-safe-area-compliance-ff1dc6f9.md",
+    "category": "ui_ipad_accessibility",
+    "detection_keywords": ["safe area", "notch", "home indicator", "安全区域", "刘海"],
+    "required_check": "safe-area-respected"
+  },
+  {
+    "kb_id": "ent-biz-EB95",
+    "title": "App Store screenshot-guidelines",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-screenshot-guidelines-eb95571e.md",
+    "category": "metadata_misleading",
+    "detection_keywords": ["screenshot", "preview", "promotional", "截图", "宣传图"],
+    "required_check": "screenshots-match-ui"
+  },
+  {
+    "kb_id": "ent-biz-5B65",
+    "title": "App Store sdk-version-check",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-sdk-version-check-5b658352.md",
+    "category": "quality_completeness_stability",
+    "detection_keywords": ["sdk", "xcode", "ios version", "minimum deployment"],
+    "required_check": "sdk-version-current"
+  },
+  {
+    "kb_id": "ent-biz-B4D4",
+    "title": "App Store sign-in-with-apple",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-sign-in-with-apple-b4d4aed1.md",
+    "category": "business_payment",
+    "detection_keywords": ["sign in", "login", "oauth", "third party login", "social login", "第三方登录", "社交登录"],
+    "required_check": "sign-in-with-apple-offered"
+  },
+  {
+    "kb_id": "ent-biz-E6A9",
+    "title": "App Store subscription-disclosure",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-subscription-disclosure-e6a94ec2.md",
+    "category": "business_payment",
+    "detection_keywords": ["subscription", "recurring", "auto-renew", "trial", "订阅", "续费", "自动续期", "试用"],
+    "required_check": "subscription-terms-visible"
+  },
+  {
+    "kb_id": "ent-biz-BE37",
+    "title": "App Store ugc-safety-features",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-ugc-safety-features-be374e9c.md",
+    "category": "ugc_content_safety",
+    "detection_keywords": ["social", "chat", "forum", "community", "live", "stream", "社交", "聊天", "论坛", "社区", "直播"],
+    "required_check": "ugc-filter-report-block-present"
+  },
+  {
+    "kb_id": "ent-biz-4498",
+    "title": "App Store usage-description-audit",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-usage-description-audit-449832f8.md",
+    "category": "privacy_permissions_data",
+    "detection_keywords": ["usage description", "nscamera", "nsmicrophone", "nslocation", "nsphotolibrary", "用途说明"],
+    "required_check": "usage-descriptions-present"
+  },
+  {
+    "kb_id": "ent-biz-77D0",
+    "title": "cruisediary apple-app-review-skills reference",
+    "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-cruisediary-apple-app-review-skills-77d09036.md",
+    "category": "rejection_case_search",
+    "detection_keywords": ["apple review", "app store review", "guideline", "苹果审核"],
+    "required_check": "review-guidelines-checked"
+  }
+]

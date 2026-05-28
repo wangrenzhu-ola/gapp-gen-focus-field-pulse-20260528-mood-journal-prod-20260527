@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "story": "wangrenzhu-ola/ai-infra-demand-pool#297",
+  "title": "Feishu/Bitable and batch queue mapping to PackageProfile",
+  "parent_feature": "wangrenzhu-ola/ai-infra-demand-pool#296",
+  "parent_epic": "wangrenzhu-ola/ai-infra-demand-pool#290",
+  "source_run": "gcw-ai-infra-demand-pool-issue-290",
+  "closeout_run": "gcw-ai-infra-demand-pool-issue-297",
+  "scope": "Story-level source fact artifact for future PackageProfile implementation; not runtime code and not production Feishu/Bitable access.",
+  "allowed_classifications": [
+    "reuse/direct",
+    "adapter_required",
+    "blocked"
+  ],
+  "sensitive_boundaries": [
+    "no login",
+    "no cookies",
+    "no CSRF tokens",
+    "no MFA",
+    "no real Feishu/Bitable account access",
+    "redact private workspace/product identifiers in public evidence"
+  ],
+  "coverage": {
+    "Feishu/Bitable": [
+      "feishu-source-url",
+      "feishu-auth-material",
+      "bitable-object-ids",
+      "source-artifacts"
+    ],
+    "Batch queue": [
+      "batch-queue-state"
+    ],
+    "Input fields": [
+      "direct-product-fields",
+      "dart-package-name",
+      "additional-fields"
+    ],
+    "Manual steps": [
+      "operator-surfaces"
+    ],
+    "Failure recovery": [
+      "failure-recovery"
+    ]
+  },
+  "rows": [
+    {
+      "id": "feishu-source-url",
+      "source_area": "Feishu/Bitable",
+      "source_fact": "Feishu base/wiki URL identifies the source table or wiki base.",
+      "package_profile_target": [
+        "sourceLocator.feishuUrl"
+      ],
+      "classification": "adapter_required",
+      "evidence_anchors": [
+        "gcw-ai-infra-demand-pool-issue-290/reports/gh:plan.md:29"
+      ],
+      "manual_step": "Operator supplies a redacted source locator or adapter input; no browser session or cookie handoff.",
+      "failure_recovery": "Reject unsupported URL shape before extraction and record a non-secret blocker.",
+      "sensitive_boundary": "URL may identify a private workspace; public evidence must redact workspace-specific parts.",
+      "notes": "Useful as input identity, but adapter must avoid private web/cookie coupling."
+    },
+    {
+      "id": "feishu-auth-material",
+      "source_area": "Feishu/Bitable",
+      "source_fact": "Cookie and CSRF token were old-tool inputs.",
+      "package_profile_target": [],
+      "classification": "blocked",
+      "evidence_anchors": [
+        "gcw-ai-infra-demand-pool-issue-290/reports/gh:plan.md:29",
+        "gcw-ai-infra-demand-pool-issue-290/reports/work.md:46"
+      ],
+      "manual_step": "None; credentials are not accepted as story output.",
+      "failure_recovery": "Record credential requirement as blocker and require a future credential-safe adapter.",
+      "sensitive_boundary": "Do not store, echo, validate, request, or test cookies, CSRF tokens, MFA, or real account state.",
+      "notes": "Sensitive auth material is not a PackageProfile field."
+    },
+    {
+      "id": "bitable-object-ids",
+      "source_area": "Feishu/Bitable",
+      "source_fact": "App/table/view ids identify the Bitable object.",
+      "package_profile_target": [
+        "sourceLocator.bitableIds.appToken",
+        "sourceLocator.bitableIds.tableId",
+        "sourceLocator.bitableIds.viewId"
+      ],
+      "classification": "adapter_required",
+      "evidence_anchors": [
+        "gcw-ai-infra-demand-pool-issue-290/reports/gh:plan.md:29"
+      ],
+      "manual_step": "Operator or adapter supplies non-secret ids through a typed config surface.",
+      "failure_recovery": "Validate id presence and shape; fail row extraction if missing.",
+      "sensitive_boundary": "Treat ids as potentially workspace-identifying; redact public summaries.",
+      "notes": "Safe only behind a credential-safe adapter boundary."
+    },
+    {
+      "id": "source-artifacts",
+      "source_area": "Feishu/Bitable",
+      "source_fact": "Exported XLSX bytes, metadata, image list, and image-cell map are old-tool outputs.",
+      "package_profile_target": [
+        "sourceArtifacts.xlsx",
+        "sourceArtifacts.images",
+        "sourceArtifacts.imageCellMap"
+      ],
+      "classification": "adapter_required",
+      "evidence_anchors": [
+        "gcw-ai-infra-demand-pool-issue-290/reports/gh:plan.md:29",
+        "gcw-ai-infra-demand-pool-issue-290/reports/work.md:29"
+      ],
+      "manual_step": "Adapter emits artifacts; operator does not provide raw credentials.",
+      "failure_recovery": "Continue with degraded evidence for non-fatal image/API fetch failures; record missing assets.",
+      "sensitive_boundary": "Persist only sanitized artifact metadata unless retention is explicitly allowed.",
+      "notes": "Needs provenance, hashing, retention, and readback evidence."
+    },
+    {
+      "id": "direct-product-fields",
+      "source_area": "Input fields",
+      "source_fact": "Project name, theme, description, logo, launch image, privacy policy, user agreement, and product code are auto-detected from source rows.",
+      "package_profile_target": [
+        "name",
+        "theme",
+        "description",
+        "assets.logo",
+        "assets.launchImage",
+        "links.privacyPolicy",
+        "links.userAgreement",
+        "iap.productCode"
+      ],
+      "classification": "reuse/direct",
+      "evidence_anchors": [
+        "gcw-ai-infra-demand-pool-issue-290/reports/work.md:30"
+      ],
+      "manual_step": "Operator maps/selects source rows and image columns.",
+      "failure_recovery": "Missing required field blocks that row; optional fields record warnings.",
+      "sensitive_boundary": "Field values may be private product data; keep evidence scoped to the run.",
+      "notes": "Direct PackageProfile candidates once typed and validated."
+    },
+    {
+      "id": "dart-package-name",
+      "source_area": "Input fields",
+      "source_fact": "Dart package name is sanitized from row/project identity.",
+      "package_profile_target": [
+        "packageIdentity.dartPackageName"
+      ],
+      "classification": "adapter_required",
+      "evidence_anchors": [
+        "gcw-ai-infra-demand-pool-issue-290/reports/work.md:30"
+      ],
+      "manual_step": "Operator should not manually edit normalized output unless an override is explicitly allowed.",
+      "failure_recovery": "Invalid normalized name blocks generation with original-to-normalized evidence.",
+      "sensitive_boundary": "Avoid leaking raw private names in shared logs.",
+      "notes": "Deterministic normalization and collision handling are required."
+    },
+    {
+      "id": "additional-fields",
+      "source_area": "Input fields",
+      "source_fact": "additionalFields exist but are TODO/log-level only in old evidence.",
+      "package_profile_target": [
+        "additionalFields"
+      ],
+      "classification": "adapter_required",
+      "evidence_anchors": [
+        "gcw-ai-infra-demand-pool-issue-290/reports/work.md:43",
+        "gcw-ai-infra-demand-pool-issue-290/reports/gh:plan.md:40"
+      ],
+      "manual_step": "Operator defines which extra columns are meaningful.",
+      "failure_recovery": "Unknown fields are preserved as typed extras or rejected with reason.",
+      "sensitive_boundary": "Extra fields may contain sensitive product/business data; redact public excerpts.",
+      "notes": "Requires typed validation and consumed-field evidence before production reuse."
+    },
+    {
+      "id": "batch-queue-state",
+      "source_area": "Batch queue",
+      "source_fact": "Pending/active/completed queues and max concurrency 6 model batch lifecycle.",
+      "package_profile_target": [
+        "batchJob.queueState",
+        "batchJob.concurrencyLimit"
+      ],
+      "classification": "adapter_required",
+      "evidence_anchors": [
+        "gcw-ai-infra-demand-pool-issue-290/reports/gh:plan.md:30",
+        "gcw-ai-infra-demand-pool-issue-290/reports/work.md:31"
+      ],
+      "manual_step": "Operator configures count, output directory, and optional schedule.",
+      "failure_recovery": "Failed creation moves to completed with error; queue replenishes from durable state.",
+      "sensitive_boundary": "Queue entries must not include raw credentials or private account state.",
+      "notes": "Old queue is in-memory/event-bus based and needs durable/idempotent state."
+    },
+    {
+      "id": "operator-surfaces",
+      "source_area": "Manual steps",
+      "source_fact": "Source row/config selection, image/template mapping, local Flutter/Xcode readiness, and rename/close lifecycle are manual/operator surfaces.",
+      "package_profile_target": [
+        "operatorInputs",
+        "assetMappings",
+        "environmentRequirements"
+      ],
+      "classification": "adapter_required",
+      "evidence_anchors": [
+        "gcw-ai-infra-demand-pool-issue-290/reports/gh:plan.md:30",
+        "gcw-ai-infra-demand-pool-issue-290/reports/gh:plan.md:31",
+        "gcw-ai-infra-demand-pool-issue-290/reports/gh:plan.md:33"
+      ],
+      "manual_step": "Operator chooses source rows/config, maps columns/images, and confirms local toolchain readiness.",
+      "failure_recovery": "Timeout or manual close marks item failed; missing Flutter/Xcode blocks affected stages.",
+      "sensitive_boundary": "Operator inputs must exclude login, cookie, MFA, real account, certificates, and paid account checks.",
+      "notes": "Manual requirements belong in profile/environment evidence, not hidden UI state."
+    },
+    {
+      "id": "failure-recovery",
+      "source_area": "Failure recovery",
+      "source_fact": "HTML login redirects, API/image failures, Flutter timeout, rename timeout, and in-memory queue loss are known failure modes.",
+      "package_profile_target": [
+        "evidence.failures",
+        "evidence.recoveryActions",
+        "batchJob.resumeState"
+      ],
+      "classification": "adapter_required",
+      "evidence_anchors": [
+        "gcw-ai-infra-demand-pool-issue-290/reports/gh:plan.md:29",
+        "gcw-ai-infra-demand-pool-issue-290/reports/gh:plan.md:30",
+        "gcw-ai-infra-demand-pool-issue-290/reports/gh:plan.md:31",
+        "gcw-ai-infra-demand-pool-issue-290/reports/work.md:47"
+      ],
+      "manual_step": "Operator reviews failed rows and reruns from durable state when available.",
+      "failure_recovery": "Use degraded extraction for non-fatal image failures; block auth and toolchain failures; resume from durable queue once implemented.",
+      "sensitive_boundary": "Auth failures are recorded as blockers without credential details.",
+      "notes": "Durable recovery is required before production package orchestration."
+    }
+  ]
+}

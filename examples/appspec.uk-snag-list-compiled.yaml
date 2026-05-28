@@ -1,0 +1,70 @@
+version: 1
+name: uk_snag_list
+app:
+  display_name: SnagPad
+  category: lifestyle
+  template: list_detail
+  platforms:
+  - android
+  bundle_id_hint: com.example.snagpad
+user_value: Track property snags and defects during home inspections
+pages:
+- id: home
+  title: Dashboard
+  purpose: Overview of snag counts and property status
+- id: snag_list
+  title: Snag List
+  purpose: Browse and manage snags by room
+- id: settings
+  title: Settings
+  purpose: App preferences and about info
+flows:
+- id: main_flow
+  steps:
+  - open_home
+  - view_dashboard
+  - browse_snags
+  - view_snag_detail
+permissions: []
+assets:
+  icon: required
+  launch_image: required
+  screenshots_min: 3
+store_metadata:
+  short_description: Track property snags and defects during home inspections
+  privacy_notes: No account required. No tracking. All data stored locally.
+acceptance:
+- app builds an APK without errors
+- APK opens to home screen with hero card and KPI stats
+- NavigationBar with 3 tabs is visible
+- Snag items display in rich card format
+- core user flow completes successfully
+visual:
+  primary_color: "#E65100"
+  style: modern
+domain:
+  entities:
+  - name: Snag
+    icon: warning_amber
+    fields:
+    - title
+    - room
+    - severity
+    - photo_required
+  sample_data:
+  - title: Cracked ceiling plaster
+    room: Living Room
+    severity: High
+    status: Open
+  - title: Missing grout in tiles
+    room: Bathroom
+    severity: Medium
+    status: Open
+  - title: Scratched window pane
+    room: Bedroom 2
+    severity: Low
+    status: Reported
+  - title: Uneven door frame
+    room: Kitchen
+    severity: Medium
+    status: Open

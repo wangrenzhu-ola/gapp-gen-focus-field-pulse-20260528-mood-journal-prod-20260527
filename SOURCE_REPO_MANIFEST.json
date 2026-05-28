@@ -1,0 +1,22 @@
+{
+  "schema_version": "gapp-source-repo-manifest.v1",
+  "repo_name": "gapp-gen-focus-field-pulse-20260528-mood-journal-prod-20260527",
+  "owner": "wangrenzhu-ola",
+  "run_id": "mood-journal-prod-20260527",
+  "slug": "focus-field-pulse",
+  "human_acceptance_owner": "wangrenzhu",
+  "demand_issue_url": "https://github.com/wangrenzhu-ola/automated-flutter-app-generator/issues/148",
+  "goal_issue_url": "https://github.com/wangrenzhu-ola/automated-flutter-app-generator/pull/149",
+  "staged_at": "2026-05-28T01:27:24Z",
+  "source_project_dir": ".",
+  "source_output_root": "..",
+  "skipped_paths": [
+    ".dart_tool",
+    ".flutter-plugins-dependencies",
+    ".git",
+    ".gradle",
+    ".idea",
+    "build",
+    "local.properties"
+  ]
+}

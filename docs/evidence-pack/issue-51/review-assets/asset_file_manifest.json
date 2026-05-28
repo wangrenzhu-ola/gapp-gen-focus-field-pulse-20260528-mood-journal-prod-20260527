@@ -1,0 +1,122 @@
+{
+  "schema_version": "asset-file-manifest.v1",
+  "verdict": "ready",
+  "assets": [
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "sha256": "6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef",
+      "size": 544,
+      "dimensions": {
+        "width": 72,
+        "height": 72
+      },
+      "source": "generated_flutter_project",
+      "role": "icon"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "sha256": "c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81",
+      "size": 442,
+      "dimensions": {
+        "width": 48,
+        "height": 48
+      },
+      "source": "generated_flutter_project",
+      "role": "icon"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "sha256": "e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa",
+      "size": 721,
+      "dimensions": {
+        "width": 96,
+        "height": 96
+      },
+      "source": "generated_flutter_project",
+      "role": "icon"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "sha256": "4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540",
+      "size": 1031,
+      "dimensions": {
+        "width": 144,
+        "height": 144
+      },
+      "source": "generated_flutter_project",
+      "role": "icon"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180",
+      "size": 1443,
+      "dimensions": {
+        "width": 192,
+        "height": 192
+      },
+      "source": "generated_flutter_project",
+      "role": "icon"
+    },
+    {
+      "path": "runtime-screenshots/screenshot_1.png",
+      "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+      "size": 72554,
+      "dimensions": {
+        "width": 1080,
+        "height": 2400
+      },
+      "source": "runtime_capture",
+      "role": "runtime_store_screenshot"
+    },
+    {
+      "path": "runtime-screenshots/screenshot_2.png",
+      "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+      "size": 72554,
+      "dimensions": {
+        "width": 1080,
+        "height": 2400
+      },
+      "source": "runtime_capture",
+      "role": "runtime_store_screenshot"
+    },
+    {
+      "path": "runtime-screenshots/screenshot_3.png",
+      "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+      "size": 72554,
+      "dimensions": {
+        "width": 1080,
+        "height": 2400
+      },
+      "source": "runtime_capture",
+      "role": "runtime_store_screenshot"
+    },
+    {
+      "path": "runtime-screenshots/screenshot_4.png",
+      "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+      "size": 72554,
+      "dimensions": {
+        "width": 1080,
+        "height": 2400
+      },
+      "source": "runtime_capture",
+      "role": "runtime_store_screenshot"
+    },
+    {
+      "path": "examples/generated/focus_timer_app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180",
+      "size": 1443,
+      "dimensions": {
+        "width": 192,
+        "height": 192
+      },
+      "source": "provided_launch_image",
+      "role": "launch_image"
+    }
+  ],
+  "counts": {
+    "icon": 5,
+    "launch_image": 1,
+    "runtime_store_screenshot": 4
+  },
+  "blockers": []
+}

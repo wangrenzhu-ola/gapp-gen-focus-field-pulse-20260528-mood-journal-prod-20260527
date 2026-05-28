@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Flutter Feature Inventory",
+  "description": "Stable feature index derived from an AppSpec, consumed by `omx ralplan` (Story decomposition) and `omx ultraqa` (Story-level + integration-level acceptance) during the OMX pipeline hand-off (issue 139). Produced by `gapp feature-inventory` and committed alongside the AppSpec.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "feature_id",
+      "name",
+      "class",
+      "acceptance_criteria",
+      "appspec_refs",
+      "depends_on"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "feature_id": {
+        "type": "string",
+        "pattern": "^F-(PG|FL|DM|PM|MD|AS|AC)-[0-9A-F]{6}$",
+        "description": "Stable hash-derived id. Same AppSpec produces byte-identical ids on re-run."
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Short human label for the feature (page title, flow id, permission name, or truncated acceptance line)."
+      },
+      "class": {
+        "type": "string",
+        "enum": [
+          "page",
+          "flow",
+          "data_model",
+          "permission",
+          "metadata",
+          "assets",
+          "acceptance"
+        ]
+      },
+      "acceptance_criteria": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Free-text criterion statement that ultraqa can evaluate against. Required even for inferred features."
+      },
+      "appspec_refs": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "pattern": "^/[A-Za-z0-9_/\\-]*$",
+          "description": "JSON Pointer into the source AppSpec (RFC 6901-style)."
+        }
+      },
+      "depends_on": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^F-(PG|FL|DM|PM|MD|AS|AC)-[0-9A-F]{6}$"
+        },
+        "description": "Other feature_ids that must land before this one. May be empty."
+      }
+    }
+  }
+}

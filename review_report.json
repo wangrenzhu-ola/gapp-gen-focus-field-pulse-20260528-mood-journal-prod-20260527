@@ -1,0 +1,28 @@
+{
+  "schema_version": "gapp-review-report.v1",
+  "verdict": "PASS",
+  "checks": {
+    "flutter_analyze": "pass",
+    "flutter_build": "pass",
+    "anti_patterns": "pass",
+    "dart_file_count": "pass",
+    "page_routes": "pass"
+  },
+  "evidence": {
+    "flutter_available": true,
+    "analyze": {
+      "returncode": 0,
+      "stdout": "Resolving dependencies...\nDownloading packages...\n  matcher 0.12.19 (0.12.20 available)\n  meta 1.17.0 (1.18.2 available)\n  test_api 0.7.10 (0.7.12 available)\n  vector_math 2.2.0 (2.3.0 available)\nGot dependencies!\n4 packages have newer versions incompatible with dependency constraints.\nTry `flutter pub outdated` for more information.\nAnalyzing generated...                                          \nNo issues found! (ran in 1.6s)\n",
+      "stderr": ""
+    },
+    "build": {
+      "returncode": 0,
+      "stdout": "Resolving dependencies...\nDownloading packages...\n  matcher 0.12.19 (0.12.20 available)\n  meta 1.17.0 (1.18.2 available)\n  test_api 0.7.10 (0.7.12 available)\n  vector_math 2.2.0 (2.3.0 available)\nGot dependencies!\n4 packages have newer versions incompatible with dependency constraints.\nTry `flutter pub outdated` for more information.\nRunning Gradle task 'assembleRelease'...                         2,182ms\n✓ Built build/app/outputs/flutter-apk/app-release.apk (48.0MB)\n",
+      "stderr": ""
+    },
+    "anti_pattern_count": 0,
+    "dart_file_count": 15
+  },
+  "errors": [],
+  "warnings": []
+}

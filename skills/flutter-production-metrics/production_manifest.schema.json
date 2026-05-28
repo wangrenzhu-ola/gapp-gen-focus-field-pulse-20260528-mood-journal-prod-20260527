@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/wangrenzhu-ola/automated-flutter-app-generator/schemas/production_manifest.v1.json",
+  "title": "A-package production manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "story_id",
+    "intent",
+    "status",
+    "started_at",
+    "completed_at",
+    "platforms",
+    "steps",
+    "metrics",
+    "historical_baseline"
+  ],
+  "properties": {
+    "schema_version": {"const": "production-manifest.v1"},
+    "story_id": {"type": "string"},
+    "intent": {"type": "string", "minLength": 1},
+    "status": {"enum": ["pass", "blocked", "fail", "partial"]},
+    "started_at": {"type": "string"},
+    "completed_at": {"type": "string"},
+    "dry_run": {"type": "boolean"},
+    "platforms": {
+      "type": "object",
+      "required": ["android", "ios"],
+      "properties": {
+        "android": {"$ref": "#/$defs/platform_lane"},
+        "ios": {"$ref": "#/$defs/platform_lane"}
+      },
+      "additionalProperties": false
+    },
+    "steps": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "duration_seconds"],
+        "properties": {
+          "status": {"enum": ["pass", "blocked", "fail", "skipped"]},
+          "duration_seconds": {"type": "number", "minimum": 0},
+          "artifact_path": {"type": ["string", "null"]},
+          "blocker": {"type": ["string", "null"]}
+        },
+        "additionalProperties": true
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["cycle_time_seconds", "phase_durations_seconds", "failure_reason_taxonomy", "platform_blockers", "artifact_sizes_bytes"],
+      "properties": {
+        "cycle_time_seconds": {"type": "number", "minimum": 0},
+        "phase_durations_seconds": {"type": "object", "additionalProperties": {"type": "number"}},
+        "failure_reason_taxonomy": {"type": "array", "items": {"type": "string"}},
+        "platform_blockers": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+        "artifact_sizes_bytes": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "cache_hit_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": true
+    },
+    "historical_baseline": {
+      "type": "object",
+      "required": ["source_issue", "mappings"],
+      "properties": {
+        "source_issue": {"const": "ai-infra-demand-pool#132"},
+        "mappings": {"type": "array", "minItems": 1}
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "platform_lane": {
+      "type": "object",
+      "required": [
+        "platform",
+        "status",
+        "artifact_type",
+        "build_mode",
+        "artifact_path",
+        "artifact_size_bytes",
+        "simulator_or_device",
+        "signing_status",
+        "build_log",
+        "screenshot",
+        "blockers"
+      ],
+      "properties": {
+        "platform": {"enum": ["android", "ios"]},
+        "status": {"enum": ["pass", "blocked", "fail", "skipped"]},
+        "artifact_type": {"type": ["string", "null"]},
+        "build_mode": {"type": ["string", "null"]},
+        "artifact_path": {"type": ["string", "null"]},
+        "artifact_size_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "simulator_or_device": {"type": ["string", "null"]},
+        "signing_status": {"enum": ["not_required", "unsigned", "signed", "missing_team", "unknown", "not_applicable"]},
+        "xcode_version": {"type": ["string", "null"]},
+        "cocoapods_status": {"type": ["string", "null"]},
+        "build_log": {"type": ["string", "null"]},
+        "screenshot": {"type": ["string", "null"]},
+        "blockers": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

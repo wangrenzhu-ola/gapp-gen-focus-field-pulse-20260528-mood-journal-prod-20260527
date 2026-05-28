@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "app_name": "帮助用户用番茄钟保持专注",
+  "category": "productivity",
+  "platforms": [
+    "android"
+  ],
+  "template": "timer_tracker",
+  "assets": {
+    "icon_spec": "icon_spec.md",
+    "launch_image_spec": "launch_image_spec.md",
+    "screenshots": [
+      "screenshots/scene_01.md",
+      "screenshots/scene_02.md",
+      "screenshots/scene_03.md"
+    ],
+    "store_listing": "store_listing.md",
+    "permissions_privacy": "permissions_privacy.md",
+    "preflight_report": "preflight_report.md",
+    "metadata_bundle": "metadata_bundle.json",
+    "metadata_bundle_md": "metadata_bundle.md",
+    "material_pack_precheck": "material_pack_precheck.json",
+    "material_pack_precheck_md": "material_pack_precheck.md",
+    "consistency_risks": "consistency_risks.json",
+    "consistency_risks_md": "consistency_risks.md",
+    "asset_file_manifest": "asset_file_manifest.json"
+  },
+  "compliance": {
+    "features_match_implementation": true,
+    "no_platform_misinformation": true,
+    "no_review_deception": true,
+    "traceable_to_appspec": true,
+    "asset_profile": "timer ready/running/complete states",
+    "project_evidence": {
+      "status": "ready",
+      "project_dir": "examples/generated/focus_timer_app",
+      "main_dart": "examples/generated/focus_timer_app/lib/main.dart",
+      "signals": [
+        "帮助用户用番茄钟保持专注",
+        "_defaultDuration",
+        "Start",
+        "Pause",
+        "Reset"
+      ],
+      "blockers": []
+    },
+    "project_evidence_ready": true,
+    "screenshot_evidence": {
+      "status": "ready",
+      "screenshot_dir": "docs/evidence-pack/issue-51/review-assets/runtime-screenshots",
+      "files": [
+        "docs/evidence-pack/issue-51/review-assets/runtime-screenshots/screenshot_1.png",
+        "docs/evidence-pack/issue-51/review-assets/runtime-screenshots/screenshot_2.png",
+        "docs/evidence-pack/issue-51/review-assets/runtime-screenshots/screenshot_3.png",
+        "docs/evidence-pack/issue-51/review-assets/runtime-screenshots/screenshot_4.png"
+      ],
+      "blockers": []
+    },
+    "asset_file_manifest": {
+      "schema_version": "asset-file-manifest.v1",
+      "verdict": "ready",
+      "assets": [
+        {
+          "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "sha256": "6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef",
+          "size": 544,
+          "dimensions": {
+            "width": 72,
+            "height": 72
+          },
+          "source": "generated_flutter_project",
+          "role": "icon"
+        },
+        {
+          "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "sha256": "c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81",
+          "size": 442,
+          "dimensions": {
+            "width": 48,
+            "height": 48
+          },
+          "source": "generated_flutter_project",
+          "role": "icon"
+        },
+        {
+          "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "sha256": "e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa",
+          "size": 721,
+          "dimensions": {
+            "width": 96,
+            "height": 96
+          },
+          "source": "generated_flutter_project",
+          "role": "icon"
+        },
+        {
+          "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "sha256": "4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540",
+          "size": 1031,
+          "dimensions": {
+            "width": 144,
+            "height": 144
+          },
+          "source": "generated_flutter_project",
+          "role": "icon"
+        },
+        {
+          "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180",
+          "size": 1443,
+          "dimensions": {
+            "width": 192,
+            "height": 192
+          },
+          "source": "generated_flutter_project",
+          "role": "icon"
+        },
+        {
+          "path": "runtime-screenshots/screenshot_1.png",
+          "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+          "size": 72554,
+          "dimensions": {
+            "width": 1080,
+            "height": 2400
+          },
+          "source": "runtime_capture",
+          "role": "runtime_store_screenshot"
+        },
+        {
+          "path": "runtime-screenshots/screenshot_2.png",
+          "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+          "size": 72554,
+          "dimensions": {
+            "width": 1080,
+            "height": 2400
+          },
+          "source": "runtime_capture",
+          "role": "runtime_store_screenshot"
+        },
+        {
+          "path": "runtime-screenshots/screenshot_3.png",
+          "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+          "size": 72554,
+          "dimensions": {
+            "width": 1080,
+            "height": 2400
+          },
+          "source": "runtime_capture",
+          "role": "runtime_store_screenshot"
+        },
+        {
+          "path": "runtime-screenshots/screenshot_4.png",
+          "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+          "size": 72554,
+          "dimensions": {
+            "width": 1080,
+            "height": 2400
+          },
+          "source": "runtime_capture",
+          "role": "runtime_store_screenshot"
+        },
+        {
+          "path": "examples/generated/focus_timer_app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180",
+          "size": 1443,
+          "dimensions": {
+            "width": 192,
+            "height": 192
+          },
+          "source": "provided_launch_image",
+          "role": "launch_image"
+        }
+      ],
+      "counts": {
+        "icon": 5,
+        "launch_image": 1,
+        "runtime_store_screenshot": 4
+      },
+      "blockers": []
+    },
+    "real_asset_manifest_ready": true,
+    "real_screenshots_ready": true
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "name": "一个支持ipad横屏旋转的简单阅读器",
+  "app": {
+    "display_name": "一个支持iPad横屏旋转的简单阅读器",
+    "category": "utility",
+    "template": "single_tool_utility",
+    "platforms": [
+      "android"
+    ],
+    "bundle_id_hint": "com.example.一个支持ipad横屏旋转的简单阅读器"
+  },
+  "user_value": "一个支持iPad横屏旋转的简单阅读器",
+  "pages": [
+    {
+      "id": "home",
+      "title": "一个支持iPad横屏旋转的简单阅读器",
+      "purpose": "主页: 一个支持iPad横屏旋转的简单阅读器"
+    }
+  ],
+  "flows": [
+    {
+      "id": "main_flow",
+      "steps": [
+        "open_home",
+        "interact",
+        "see_result"
+      ]
+    }
+  ],
+  "permissions": [],
+  "assets": {
+    "icon": "required",
+    "launch_image": "required",
+    "screenshots_min": 3
+  },
+  "store_metadata": {
+    "short_description": "一个支持iPad横屏旋转的简单阅读器",
+    "privacy_notes": "No account required. No tracking. Minimal data collection."
+  },
+  "acceptance": [
+    "app builds an APK without errors",
+    "APK opens to home screen",
+    "core user flow completes successfully"
+  ],
+  "safety_review": {
+    "risk_level": "low",
+    "risk_categories": [
+      "ui_ipad_accessibility"
+    ],
+    "matched_kb_refs": [
+      {
+        "kb_id": "ent-biz-6FAA",
+        "title": "App Store ipad-layout-audit",
+        "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-ipad-layout-audit-6faafaa9.md"
+      },
+      {
+        "kb_id": "ent-biz-BC85",
+        "title": "App Store orientation-support",
+        "source_url": "https://github.com/wangrenzhu-ola/ai-infra-enterprise-kb/blob/main/docs/business-domains/apple-review-countermeasure/20260507-app-store-orientation-support-bc85d104.md"
+      }
+    ],
+    "required_checks": [
+      "ipad-layout-functional",
+      "orientation-modes-declared"
+    ],
+    "manual_review_required": false,
+    "blockers": [],
+    "safe_copy_guidance": "Verify UI compliance for 'App Store ipad-layout-audit'; required check: ipad-layout-functional; Verify UI compliance for 'App Store orientation-support'; required check: orientation-modes-declared"
+  }
+}

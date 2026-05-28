@@ -1,0 +1,367 @@
+{
+  "schema_version": "consistency-risks.v1",
+  "verdict": "blocked",
+  "risks": [
+    {
+      "id": "unsupported-feature-claims",
+      "category": "unsupported_feature_claim",
+      "severity": "medium",
+      "claim": "Store and screenshot briefs must not claim unavailable features.",
+      "evidence_ref": "store_listing.md;screenshots/;generated_project",
+      "expected_source": "timer_tracker",
+      "actual_source": "timer ready/running/complete states",
+      "status": "clear",
+      "recommended_action": "Remove unsupported feature claims or implement the claimed feature."
+    },
+    {
+      "id": "screenshot-unimplemented-behavior",
+      "category": "screenshot_unimplemented_behavior",
+      "severity": "medium",
+      "claim": "Screenshot briefs must match generated template states and cannot substitute for real screenshots.",
+      "evidence_ref": "asset_file_manifest.json;screenshots/;generated_project",
+      "expected_source": "timer ready/running/complete states",
+      "actual_source": {
+        "schema_version": "asset-file-manifest.v1",
+        "verdict": "ready",
+        "assets": [
+          {
+            "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+            "sha256": "6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef",
+            "size": 544,
+            "dimensions": {
+              "width": 72,
+              "height": 72
+            },
+            "source": "generated_flutter_project",
+            "role": "icon"
+          },
+          {
+            "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+            "sha256": "c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81",
+            "size": 442,
+            "dimensions": {
+              "width": 48,
+              "height": 48
+            },
+            "source": "generated_flutter_project",
+            "role": "icon"
+          },
+          {
+            "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+            "sha256": "e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa",
+            "size": 721,
+            "dimensions": {
+              "width": 96,
+              "height": 96
+            },
+            "source": "generated_flutter_project",
+            "role": "icon"
+          },
+          {
+            "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+            "sha256": "4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540",
+            "size": 1031,
+            "dimensions": {
+              "width": 144,
+              "height": 144
+            },
+            "source": "generated_flutter_project",
+            "role": "icon"
+          },
+          {
+            "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+            "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180",
+            "size": 1443,
+            "dimensions": {
+              "width": 192,
+              "height": 192
+            },
+            "source": "generated_flutter_project",
+            "role": "icon"
+          },
+          {
+            "path": "runtime-screenshots/screenshot_1.png",
+            "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+            "size": 72554,
+            "dimensions": {
+              "width": 1080,
+              "height": 2400
+            },
+            "source": "runtime_capture",
+            "role": "runtime_store_screenshot"
+          },
+          {
+            "path": "runtime-screenshots/screenshot_2.png",
+            "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+            "size": 72554,
+            "dimensions": {
+              "width": 1080,
+              "height": 2400
+            },
+            "source": "runtime_capture",
+            "role": "runtime_store_screenshot"
+          },
+          {
+            "path": "runtime-screenshots/screenshot_3.png",
+            "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+            "size": 72554,
+            "dimensions": {
+              "width": 1080,
+              "height": 2400
+            },
+            "source": "runtime_capture",
+            "role": "runtime_store_screenshot"
+          },
+          {
+            "path": "runtime-screenshots/screenshot_4.png",
+            "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+            "size": 72554,
+            "dimensions": {
+              "width": 1080,
+              "height": 2400
+            },
+            "source": "runtime_capture",
+            "role": "runtime_store_screenshot"
+          },
+          {
+            "path": "examples/generated/focus_timer_app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+            "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180",
+            "size": 1443,
+            "dimensions": {
+              "width": 192,
+              "height": 192
+            },
+            "source": "provided_launch_image",
+            "role": "launch_image"
+          }
+        ],
+        "counts": {
+          "icon": 5,
+          "launch_image": 1,
+          "runtime_store_screenshot": 4
+        },
+        "blockers": []
+      },
+      "status": "clear",
+      "recommended_action": "Provide 4-6 real runtime/store screenshots and regenerate screenshot briefs only as advisory copy."
+    },
+    {
+      "id": "real-asset-file-manifest",
+      "category": "real_asset_file_manifest",
+      "severity": "blocking",
+      "claim": "Real image assets must be listed with path, sha256, size, dimensions, source, and role.",
+      "evidence_ref": "asset_file_manifest.json",
+      "expected_source": "real image files",
+      "actual_source": {
+        "schema_version": "asset-file-manifest.v1",
+        "verdict": "ready",
+        "assets": [
+          {
+            "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+            "sha256": "6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef",
+            "size": 544,
+            "dimensions": {
+              "width": 72,
+              "height": 72
+            },
+            "source": "generated_flutter_project",
+            "role": "icon"
+          },
+          {
+            "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+            "sha256": "c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81",
+            "size": 442,
+            "dimensions": {
+              "width": 48,
+              "height": 48
+            },
+            "source": "generated_flutter_project",
+            "role": "icon"
+          },
+          {
+            "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+            "sha256": "e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa",
+            "size": 721,
+            "dimensions": {
+              "width": 96,
+              "height": 96
+            },
+            "source": "generated_flutter_project",
+            "role": "icon"
+          },
+          {
+            "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+            "sha256": "4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540",
+            "size": 1031,
+            "dimensions": {
+              "width": 144,
+              "height": 144
+            },
+            "source": "generated_flutter_project",
+            "role": "icon"
+          },
+          {
+            "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+            "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180",
+            "size": 1443,
+            "dimensions": {
+              "width": 192,
+              "height": 192
+            },
+            "source": "generated_flutter_project",
+            "role": "icon"
+          },
+          {
+            "path": "runtime-screenshots/screenshot_1.png",
+            "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+            "size": 72554,
+            "dimensions": {
+              "width": 1080,
+              "height": 2400
+            },
+            "source": "runtime_capture",
+            "role": "runtime_store_screenshot"
+          },
+          {
+            "path": "runtime-screenshots/screenshot_2.png",
+            "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+            "size": 72554,
+            "dimensions": {
+              "width": 1080,
+              "height": 2400
+            },
+            "source": "runtime_capture",
+            "role": "runtime_store_screenshot"
+          },
+          {
+            "path": "runtime-screenshots/screenshot_3.png",
+            "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+            "size": 72554,
+            "dimensions": {
+              "width": 1080,
+              "height": 2400
+            },
+            "source": "runtime_capture",
+            "role": "runtime_store_screenshot"
+          },
+          {
+            "path": "runtime-screenshots/screenshot_4.png",
+            "sha256": "6cfb63372afa2c4a593e188e7365768e1ca0ecceec0cd8a3e3d54f228ae8050f",
+            "size": 72554,
+            "dimensions": {
+              "width": 1080,
+              "height": 2400
+            },
+            "source": "runtime_capture",
+            "role": "runtime_store_screenshot"
+          },
+          {
+            "path": "examples/generated/focus_timer_app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+            "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180",
+            "size": 1443,
+            "dimensions": {
+              "width": 192,
+              "height": 192
+            },
+            "source": "provided_launch_image",
+            "role": "launch_image"
+          }
+        ],
+        "counts": {
+          "icon": 5,
+          "launch_image": 1,
+          "runtime_store_screenshot": 4
+        },
+        "blockers": []
+      },
+      "status": "clear",
+      "recommended_action": "Generate or capture real icon, launch, and screenshot PNG/JPEG assets before acceptance."
+    },
+    {
+      "id": "generated-project-evidence",
+      "category": "generated_project_evidence",
+      "severity": "blocking",
+      "claim": "Metadata-to-app consistency must use readable generated Flutter project evidence when --project-dir is supplied.",
+      "evidence_ref": "examples/generated/focus_timer_app/lib/main.dart",
+      "expected_source": "readable generated Flutter lib/main.dart or no --project-dir contract",
+      "actual_source": {
+        "status": "ready",
+        "project_dir": "examples/generated/focus_timer_app",
+        "main_dart": "examples/generated/focus_timer_app/lib/main.dart",
+        "signals": [
+          "帮助用户用番茄钟保持专注",
+          "_defaultDuration",
+          "Start",
+          "Pause",
+          "Reset"
+        ],
+        "blockers": []
+      },
+      "status": "clear",
+      "recommended_action": "Provide the correct generated Flutter project directory or regenerate the app before review-assets acceptance."
+    },
+    {
+      "id": "permission-privacy-mismatch",
+      "category": "permission_privacy_mismatch",
+      "severity": "high",
+      "claim": "Privacy copy must reflect requested permissions.",
+      "evidence_ref": "permissions_privacy.md",
+      "expected_source": [],
+      "actual_source": "No account required. No tracking. Minimal data collection.",
+      "status": "clear",
+      "recommended_action": "Align privacy notes with declared permissions and data access."
+    },
+    {
+      "id": "platform-copy-misinformation",
+      "category": "platform_copy_misinformation",
+      "severity": "high",
+      "claim": "Platform copy must match AppSpec platforms.",
+      "evidence_ref": "store_listing.md",
+      "expected_source": [
+        "android"
+      ],
+      "actual_source": [
+        "android"
+      ],
+      "status": "clear",
+      "recommended_action": "Remove App Store/iOS or Google Play/Android references not supported by platforms."
+    },
+    {
+      "id": "legal-url-missing",
+      "category": "legal_url_missing_or_stale",
+      "severity": "blocking",
+      "claim": "Legal and support URLs must be verified or explicitly not applicable.",
+      "evidence_ref": "store_metadata.privacy_policy_url;store_metadata.user_agreement_url;store_metadata.support_url",
+      "expected_source": "verified URLs",
+      "actual_source": {
+        "privacy_policy_url": "",
+        "user_agreement_url": "",
+        "support_url": ""
+      },
+      "status": "blocked",
+      "recommended_action": "Provide verified privacy policy, user agreement, and support URLs."
+    },
+    {
+      "id": "enterprise-kb-unverified",
+      "category": "enterprise_kb_unverified",
+      "severity": "medium",
+      "claim": "Enterprise KB references require source readback before being accepted as evidence.",
+      "evidence_ref": "safety_review.matched_kb_refs",
+      "expected_source": "source-readback verified refs",
+      "actual_source": [],
+      "status": "needs_manual_review",
+      "recommended_action": "Treat KB refs as advisory until fact-source readback succeeds."
+    },
+    {
+      "id": "metadata-field-missing",
+      "category": "metadata_field_missing",
+      "severity": "blocking",
+      "claim": "Required metadata fields must be present for QA/Security review.",
+      "evidence_ref": "metadata_bundle.json",
+      "expected_source": "all required rows ready",
+      "actual_source": "see metadata_bundle.json",
+      "status": "blocked",
+      "recommended_action": "Fill blocked metadata fields or record explicit not-applicable rationale."
+    }
+  ]
+}

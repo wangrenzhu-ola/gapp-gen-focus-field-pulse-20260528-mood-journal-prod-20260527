@@ -1,0 +1,28 @@
+version: 1
+name: example_focus_timer
+app:
+  display_name: Focus Timer
+  category: productivity
+  template: single_tool_utility
+  platforms: [android]
+  bundle_id_hint: com.example.focustimer
+user_value: "帮助用户用番茄钟保持专注"
+pages:
+  - id: home
+    title: Focus Timer
+    purpose: start/pause/reset focus session
+flows:
+  - id: start_focus
+    steps: [open_home, tap_start, timer_runs]
+permissions: []
+assets:
+  icon: required
+  launch_image: required
+  screenshots_min: 3
+store_metadata:
+  short_description: "A simple focus timer for daily productivity."
+  privacy_notes: "No account, no tracking, no network required for MVP."
+acceptance:
+  - app builds an APK
+  - APK opens to timer home screen
+  - start button begins a visible countdown

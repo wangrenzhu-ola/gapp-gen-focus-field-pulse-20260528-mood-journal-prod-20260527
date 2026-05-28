@@ -1,0 +1,28 @@
+{
+  "source_issue": "ai-infra-demand-pool#132",
+  "source_description": "Delivered A-package automation foundation before Epic #155 production-efficiency work.",
+  "mappings": [
+    {
+      "platform": "android",
+      "evidence_class": "historical_reference_only",
+      "freshness": "historical_not_story_157_runtime",
+      "covered_capabilities": [
+        "one_sentence_to_appspec",
+        "flutter_project_generation",
+        "metadata_and_review_assets",
+        "apk_build_artifact",
+        "android_blackbox_acceptance",
+        "review_compliance_gate",
+        "self_evolution_closeout"
+      ],
+      "story_157_usage": "baseline comparison only; never count as fresh Story #157 delivery evidence"
+    },
+    {
+      "platform": "ios",
+      "evidence_class": "gap_row",
+      "freshness": "missing_in_epic_132",
+      "covered_capabilities": [],
+      "story_157_usage": "explicit missing-iOS baseline row required by Epic #155 iOS amendment"
+    }
+  ]
+}

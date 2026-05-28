@@ -1,0 +1,130 @@
+{
+  "schema_version": "material-pack-precheck.v1",
+  "verdict": "blocked",
+  "items": [
+    {
+      "item": "logo_icon",
+      "required": true,
+      "status": "generated_spec_only",
+      "evidence_ref": "icon_spec.md",
+      "notes": "Prompt/spec exists; final generated image requires manual readback.",
+      "blockers": [
+        "Actual icon image not generated in P3."
+      ]
+    },
+    {
+      "item": "launch_image",
+      "required": true,
+      "status": "generated_spec_only",
+      "evidence_ref": "launch_image_spec.md",
+      "notes": "Prompt/spec exists; final generated image requires manual readback.",
+      "blockers": [
+        "Actual launch image not generated in P3."
+      ]
+    },
+    {
+      "item": "screenshots",
+      "required": true,
+      "status": "generated_spec_only",
+      "evidence_ref": "screenshots/",
+      "notes": "3 screenshot briefs are generated.",
+      "blockers": [
+        "Actual device screenshots not generated in P3."
+      ]
+    },
+    {
+      "item": "store_copy",
+      "required": true,
+      "status": "present",
+      "evidence_ref": "store_listing.md",
+      "notes": "Store copy generated from AppSpec.",
+      "blockers": []
+    },
+    {
+      "item": "keywords",
+      "required": true,
+      "status": "generated_spec_only",
+      "evidence_ref": "store_metadata.keywords",
+      "notes": "Keywords are generated or provided from AppSpec.",
+      "blockers": []
+    },
+    {
+      "item": "privacy_policy",
+      "required": true,
+      "status": "missing",
+      "evidence_ref": "store_metadata.privacy_policy_url",
+      "notes": "Must be a real reachable policy URL before store submission.",
+      "blockers": [
+        "Missing privacy policy URL."
+      ]
+    },
+    {
+      "item": "user_agreement",
+      "required": true,
+      "status": "missing",
+      "evidence_ref": "store_metadata.user_agreement_url",
+      "notes": "Must be a real terms/user agreement URL before store submission.",
+      "blockers": [
+        "Missing user agreement URL."
+      ]
+    },
+    {
+      "item": "domain_h5_or_support_url_when_applicable",
+      "required": true,
+      "status": "missing",
+      "evidence_ref": "store_metadata.domain_h5_url|support_url",
+      "notes": "Domain/H5 is optional only when not applicable; support URL is still required for review handoff.",
+      "blockers": [
+        "Missing support URL or explicit domain/H5 non-applicability evidence."
+      ]
+    },
+    {
+      "item": "permissions",
+      "required": true,
+      "status": "present",
+      "evidence_ref": "permissions_privacy.md",
+      "notes": "Permissions and no-data posture documented.",
+      "blockers": []
+    },
+    {
+      "item": "sdk_package_metadata",
+      "required": true,
+      "status": "present",
+      "evidence_ref": "permissions_privacy.md",
+      "notes": "Declares Flutter framework only and no third-party SDKs.",
+      "blockers": []
+    },
+    {
+      "item": "platform_specific_misinformation",
+      "required": true,
+      "status": "present",
+      "evidence_ref": "manifest.json",
+      "notes": "Platform copy checked for known platform set.",
+      "blockers": []
+    },
+    {
+      "item": "missing_evidence",
+      "required": true,
+      "status": "needs_manual_review",
+      "evidence_ref": "metadata_bundle.json",
+      "notes": "All missing generated images, screenshots, legal URLs, and support/domain evidence are surfaced.",
+      "blockers": []
+    },
+    {
+      "item": "manual_review_blockers",
+      "required": true,
+      "status": "needs_manual_review",
+      "evidence_ref": "metadata_bundle.json",
+      "notes": "Manual-review blockers prevent a ready verdict.",
+      "blockers": []
+    }
+  ],
+  "blockers": [
+    "Actual icon image not generated in P3.",
+    "Actual launch image not generated in P3.",
+    "Actual device screenshots not generated in P3.",
+    "Missing privacy policy URL.",
+    "Missing user agreement URL.",
+    "Missing support URL or explicit domain/H5 non-applicability evidence."
+  ]
+}

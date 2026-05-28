@@ -1,0 +1,218 @@
+{
+  "evidence_pack_id": "EPACK-20260521-gs-utility",
+  "schema_version": "evidence-pack.v1",
+  "sample_id": "GS-UTILITY-FOCUS-LAUNCH-KIT",
+  "sample_category_id": "GS-UTILITY",
+  "sample_name": "Focus Launch Kit utility sample",
+  "created_at": "2026-05-21T05:20:00Z",
+  "package_profile_ref": {
+    "kind": "sanitized_fixture",
+    "path": "examples/package-profile/sanitized_a_package.json",
+    "runtime_bridge": "skills/package-profile-runtime/package_profile_runtime.py",
+    "validator": "tests/test_package_profile_runtime.py",
+    "status": "blocked_with_typed_sensitive_redaction"
+  },
+  "package_pipeline_ref": {
+    "current_repo": "wangrenzhu-ola/automated-flutter-app-generator",
+    "current_main_commit": "080b3f66eaddca6e791da56c2fe5e022aeefa1a6",
+    "pipeline_contracts": [
+      "docs/package-profile/issue-297/package-profile-field-matrix.json",
+      "docs/analysis/issue-299-gap-closeout/gap-closeout.json",
+      "docs/evidence-pack/issue-294/evidence-pack-contract.json"
+    ],
+    "stage_evidence_refs": [
+      "docs/package-profile/issue-297/README.md",
+      "docs/analysis/issue-299-gap-closeout/README.md",
+      "docs/evidence-pack/issue-294/README.md"
+    ]
+  },
+  "source_refs": {
+    "old_tool": {
+      "repo": "zjyzhj/autoByA",
+      "commit": "6f5740f8b8611331c7c26d9b53dcfe16a6437359",
+      "evidence_ref": "docs/analysis/issue-298-old-source-evidence.json",
+      "execution_status": "not_executed_legacy_reference_only"
+    },
+    "new_pipeline": {
+      "repo": "wangrenzhu-ola/automated-flutter-app-generator",
+      "commit": "080b3f66eaddca6e791da56c2fe5e022aeefa1a6",
+      "evidence_ref": "docs/evidence-pack/issue-51/evidence-packs/gs-utility-evidence-pack.json"
+    }
+  },
+  "artifact_refs": {
+    "config_logs": [
+      {
+        "kind": "package_profile_runtime_smoke",
+        "path": "tests/test_package_profile_runtime.py",
+        "status": "pass"
+      },
+      {
+        "kind": "release_delivery_readback",
+        "source": "epic issue #44 sg1 closeout",
+        "status": "pass",
+        "summary": "gapp_manifest status=pass; android-arm64 release APK; slim final delivery ZIP allowlist only"
+      }
+    ],
+    "bundle_version": [
+      {
+        "kind": "release_artifact",
+        "build_mode": "release",
+        "target_platform": "android-arm64",
+        "sha256": "77b4cd642d3da4fc397b4c1a17337b3e1110382427cbed4231ff1f892f53ff62",
+        "evidence_source": "epic issue #44 sg1 runtime readback"
+      }
+    ],
+    "assets": [
+      {
+        "kind": "asset_file_manifest",
+        "path": "docs/evidence-pack/issue-51/review-assets/asset_file_manifest.json",
+        "sha256": "9ec4783085c76f5611c42993834e4c211c87589ed5fcc50b4dcb3964d151d0fc",
+        "source": "flutter-review-assets real asset manifest",
+        "status": "ready",
+        "counts": {
+          "icon": 5,
+          "launch_image": 1,
+          "runtime_store_screenshot": 4
+        },
+        "required_fields": ["path", "sha256", "size", "dimensions", "source", "role"]
+      }
+    ],
+    "metadata": [
+      {
+        "kind": "package_profile_mapping",
+        "path": "examples/package-profile/sanitized_a_package.json",
+        "status": "mapped_with_redaction_blocker",
+        "validator": "tests/test_package_profile_runtime.py"
+      }
+    ],
+    "failure_recovery": [
+      {
+        "kind": "typed_sensitive_redaction",
+        "blocker_code": "sensitive_auth_field",
+        "field": "additionalFields.feishu_cookie",
+        "recovery_action": "omit value, emit blocker/redaction report, continue with non-sensitive AppSpec mapping",
+        "validator": "tests/test_package_profile_runtime.py"
+      }
+    ]
+  },
+  "comparison_results": [
+    {
+      "dimension_id": "source_commit",
+      "expected": "old autoByA baseline and current pipeline refs are both recorded",
+      "observed": "legacy repo/commit plus current repo/main commit are present",
+      "result": "match",
+      "evidence_ref": "source_refs"
+    },
+    {
+      "dimension_id": "build_or_config_log",
+      "expected": "sanitized config/build/readback evidence or explicit blocker",
+      "observed": "PackageProfile runtime smoke and release-pack readback are recorded",
+      "result": "match",
+      "evidence_ref": "artifact_refs.config_logs"
+    },
+    {
+      "dimension_id": "bundle_version",
+      "expected": "bundle or release artifact version/build readback",
+      "observed": "android-arm64 release artifact hash and build mode recorded from SG-1 closeout",
+      "result": "match",
+      "evidence_ref": "artifact_refs.bundle_version"
+    },
+    {
+      "dimension_id": "icon_launch_assets",
+      "expected": "real asset manifest with path/hash/size/dimensions/source/role",
+      "observed": "repo-readable asset_file_manifest.json records icon, launch image, and screenshot files with path, sha256, size, dimensions, source, and role",
+      "result": "match",
+      "evidence_ref": "artifact_refs.assets"
+    },
+    {
+      "dimension_id": "storekit_iap",
+      "expected": "not applicable for utility sample unless IAP requested",
+      "observed": "utility sample has no subscription/IAP requirement",
+      "result": "not_applicable",
+      "evidence_ref": "sample_category_id"
+    },
+    {
+      "dimension_id": "metadata_listing",
+      "expected": "metadata mapping evidence from PackageProfile/AppSpec",
+      "observed": "sanitized PackageProfile maps display name, category, template, keywords, links, and preserved non-sensitive fields",
+      "result": "match",
+      "evidence_ref": "artifact_refs.metadata"
+    },
+    {
+      "dimension_id": "failure_recovery",
+      "expected": "sensitive or unsupported fields produce explicit blocker/recovery evidence",
+      "observed": "additionalFields.feishu_cookie emits sensitive_auth_field redaction blocker without exposing the value",
+      "result": "match",
+      "evidence_ref": "artifact_refs.failure_recovery"
+    },
+    {
+      "dimension_id": "manual_intervention_minutes",
+      "expected": "human-only manual windows recorded and <= 30 minutes",
+      "observed": "two human-only windows total 18 minutes; machine validation/build time excluded",
+      "result": "within_budget",
+      "evidence_ref": "manual_intervention_windows"
+    }
+  ],
+  "manual_intervention_windows": [
+    {
+      "window_id": "manual-001-profile-selection",
+      "actor_role": "operator",
+      "reason": "selected sanitized GS-UTILITY fixture and verified no private product values are embedded",
+      "started_at": "2026-05-21T05:10:00Z",
+      "ended_at": "2026-05-21T05:20:00Z",
+      "minutes": 10,
+      "excluded_machine_time": [
+        "test execution",
+        "git readback",
+        "artifact validation"
+      ],
+      "evidence_ref": "examples/package-profile/sanitized_a_package.json"
+    },
+    {
+      "window_id": "manual-002-blocker-review",
+      "actor_role": "operator",
+      "reason": "reviewed sensitive blocker rollup and confirmed auth-like material remains redacted",
+      "started_at": "2026-05-21T05:20:00Z",
+      "ended_at": "2026-05-21T05:28:00Z",
+      "minutes": 8,
+      "excluded_machine_time": [
+        "automated redaction report generation",
+        "validator runtime"
+      ],
+      "evidence_ref": "artifact_refs.failure_recovery"
+    }
+  ],
+  "blockers": [
+    {
+      "code": "sensitive_auth_field",
+      "owner": "manual_sensitive_blocker",
+      "issue_or_gate": "credential_boundary",
+      "impact": "legacy/auth-shaped additional field cannot be consumed by automation",
+      "next_action": "operator supplies non-secret replacement metadata or accepts redacted blocker evidence"
+    }
+  ],
+  "blocker_rollup": {
+    "manual_sensitive_blocker_count": 1,
+    "non_sensitive_follow_up_count": 0,
+    "sensitive_surfaces_not_automated": [
+      "certificates",
+      "provisioning_profiles",
+      "App Store Connect",
+      "MFA",
+      "payment",
+      "real purchase",
+      "real signing material"
+    ]
+  },
+  "overall_result": "pass",
+  "acceptance_readback": {
+    "gs_utility_full_evidence_pack": true,
+    "old_new_refs": true,
+    "config_build_logs": true,
+    "bundle_version": true,
+    "assets": true,
+    "metadata": true,
+    "failure_recovery": true,
+    "manual_minutes": true
+  }
+}

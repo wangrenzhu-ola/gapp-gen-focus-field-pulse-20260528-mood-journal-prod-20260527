@@ -1,0 +1,35 @@
+app:
+  display_name: 心情日记
+  category: health_andFitness
+  template: list_detail
+  platforms: [android]
+  bundle_id_hint: com.jufenglingguang.moodjournal
+user_value: "一个帮助用户记录每日心情和情绪变化的心情日记app，支持选择情绪emoji、添加简短文字记录、按日期查看历史记录"
+pages:
+  - id: home
+    title: 心情日记
+    purpose: 显示日期列表和今日心情入口
+  - id: add_entry
+    title: 记录心情
+    purpose: 选择情绪emoji并添加文字
+  - id: history
+    title: 历史记录
+    purpose: 按日期查看过往心情记录
+flows:
+  - id: record_mood
+    steps: [open_home, tap_add, select_emoji, add_text, save]
+  - id: view_history
+    steps: [open_home, tap_history, browse_by_date]
+permissions: []
+assets:
+  icon: required
+  launch_image: required
+  screenshots_min: 3
+store_metadata:
+  short_description: "记录每日心情，管理情绪健康"
+  privacy_notes: "本地存储，无网络要求"
+acceptance:
+  - app builds an APK
+  - APK opens to home screen showing date list
+  - user can add a mood entry with emoji and text
+  - user can view history by date

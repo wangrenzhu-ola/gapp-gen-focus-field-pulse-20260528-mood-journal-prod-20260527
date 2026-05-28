@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "story": "wangrenzhu-ola/ai-infra-demand-pool#299",
+  "parent_feature": "wangrenzhu-ola/ai-infra-demand-pool#296",
+  "parent_epic": "wangrenzhu-ola/ai-infra-demand-pool#290",
+  "title": "additionalFields / diff-to-rules / golden sample gap closeout",
+  "scope": "Durable docs/contracts-only risk and acceptance map. This artifact does not fix runtime code, run package builds, access real accounts, or execute legacy autoByA code.",
+  "source_baseline": {
+    "legacy_repo": "zjyzhj/autoByA",
+    "legacy_commit": "6f5740f8b8611331c7c26d9b53dcfe16a6437359",
+    "current_repo": "wangrenzhu-ola/automated-flutter-app-generator",
+    "supporting_artifacts": [
+      "docs/package-profile/issue-297/package-profile-field-matrix.json",
+      "docs/analysis/issue-298-package-pipeline-matrix.md"
+    ]
+  },
+  "safety_boundaries": [
+    "no secrets, cookies, CSRF tokens, MFA, real Feishu/Bitable account access, ASC, signing, certificates, provisioning profiles, payment, or production package execution",
+    "legacy evidence is archival and must not be replayed as production code without owner-reviewed adapters",
+    "private product row values and local paths must be redacted from public comments"
+  ],
+  "blocker_impact_levels": [
+    "blocks_direct_reuse",
+    "blocks_acceptance",
+    "learning_enhancement",
+    "manual_sensitive_blocker"
+  ],
+  "acceptance_gate_types": [
+    "contract_required",
+    "pipeline_gate_required",
+    "learning_gate_required",
+    "evidence_gate_required",
+    "manual_owner_review"
+  ],
+  "gaps": [
+    {
+      "id": "GAP-299-001",
+      "name": "additionalFields are not a typed PackageProfile contract",
+      "evidence_anchors": [
+        "docs/package-profile/issue-297/package-profile-field-matrix.json:row additional-fields",
+        "wangrenzhu-ola/ai-infra-demand-pool#299 Acceptance Criteria"
+      ],
+      "problem": "Old-source evidence treats additionalFields as discovered/logged extras, but downstream Lingguang needs a typed rule for preserve, consume, reject, redact, and prove-readback behavior.",
+      "downstream_owners": [
+        {
+          "issue": "#291",
+          "responsibility": "Own the PackageProfile field model for additionalFields, including allowed types, redaction class, required/optional status, and consumed-by-stage mapping."
+        },
+        {
+          "issue": "#292",
+          "responsibility": "Carry additionalFields through PackagePipeline gates only via typed profile input and stage evidence; unknown extras must not silently mutate project files."
+        },
+        {
+          "issue": "#294",
+          "responsibility": "EvidencePack must show which additionalFields were consumed, ignored, rejected, or redacted for each golden sample."
+        }
+      ],
+      "blocker_impact": "blocks_direct_reuse",
+      "can_be_postponed": false,
+      "acceptance_gates": [
+        {
+          "type": "contract_required",
+          "gate": "PackageProfile declares additionalFields schema and redaction class before production pipeline consumption."
+        },
+        {
+          "type": "pipeline_gate_required",
+          "gate": "PackagePipeline stage evidence records consumed/ignored/rejected additionalFields with non-secret reasons."
+        },
+        {
+          "type": "evidence_gate_required",
+          "gate": "EvidencePack comparison includes additionalFields coverage and absence of secret-like values in public artifacts."
+        }
+      ]
+    },
+    {
+      "id": "GAP-299-002",
+      "name": "manual A-package diffs do not become reusable rules",
+      "evidence_anchors": [
+        "wangrenzhu-ola/ai-infra-demand-pool#293 Acceptance Criteria",
+        "docs/analysis/issue-298-package-pipeline-matrix.md:PP-012"
+      ],
+      "problem": "Legacy git/checkpoint/diff capability is history/display oriented. It does not define Case Card, Rule Card, anti-example, replay sample, promotion, or quarantine semantics for Lingguang learning.",
+      "downstream_owners": [
+        {
+          "issue": "#293",
+          "responsibility": "Own Case Card, Rule Card, golden replay schema, rule promotion states, and quarantine from production pipeline."
+        },
+        {
+          "issue": "#292",
+          "responsibility": "Expose deterministic pipeline stage IDs and evidence references that a LearningLoop case may cite without mutating production behavior."
+        },
+        {
+          "issue": "#294",
+          "responsibility": "Provide replay evidence dimensions and comparison artifacts used to accept or reject a rule candidate."
+        }
+      ],
+      "blocker_impact": "learning_enhancement",
+      "can_be_postponed": true,
+      "acceptance_gates": [
+        {
+          "type": "learning_gate_required",
+          "gate": "Every manual diff candidate is captured as a Case Card and may only become an active Rule Card after golden replay passes."
+        },
+        {
+          "type": "pipeline_gate_required",
+          "gate": "Production PackagePipeline ignores draft/quarantined learning rules unless an explicit approved rule version is selected."
+        },
+        {
+          "type": "evidence_gate_required",
+          "gate": "Replay evidence links expected vs observed dimensions and records counterexamples before promotion."
+        }
+      ]
+    },
+    {
+      "id": "GAP-299-003",
+      "name": "golden sample categories and comparison dimensions are not durable",
+      "evidence_anchors": [
+        "wangrenzhu-ola/ai-infra-demand-pool#294 Acceptance Criteria",
+        "docs/analysis/issue-298-package-pipeline-matrix.md:PP-013"
+      ],
+      "problem": "A single demo or PR status cannot prove old-tool effect alignment. Lingguang needs stable sample categories, per-dimension comparisons, manual intervention windows, and blocker rollups.",
+      "downstream_owners": [
+        {
+          "issue": "#294",
+          "responsibility": "Own golden sample categories, EvidencePack schema, comparison dimensions, blocker semantics, and manual intervention minute recording."
+        },
+        {
+          "issue": "#292",
+          "responsibility": "Emit stage-level evidence that can be assembled into an EvidencePack without running sensitive package/signing/account operations."
+        },
+        {
+          "issue": "#293",
+          "responsibility": "Use EvidencePack replay results as the acceptance signal for learning-rule promotion."
+        }
+      ],
+      "blocker_impact": "blocks_acceptance",
+      "can_be_postponed": false,
+      "acceptance_gates": [
+        {
+          "type": "evidence_gate_required",
+          "gate": "At least light content, utility, subscription/IAP, asset-heavy, and boundary-failure samples are represented by category definitions before claiming old-tool parity."
+        },
+        {
+          "type": "evidence_gate_required",
+          "gate": "Comparison dimensions include source commit, build/config log, bundle/version, icon/launch, StoreKit, metadata, screenshots/assets, blocker state, and manual intervention windows."
+        },
+        {
+          "type": "manual_owner_review",
+          "gate": "Manual minutes are recorded only as human intervention windows, not machine build/runtime duration."
+        }
+      ]
+    },
+    {
+      "id": "GAP-299-004",
+      "name": "sensitive iOS/ASC/signing/payment surfaces must remain manual blockers",
+      "evidence_anchors": [
+        "docs/analysis/issue-298-package-pipeline-matrix.md:PP-010",
+        "docs/analysis/issue-298-package-pipeline-matrix.md:PP-011"
+      ],
+      "problem": "Old-source package/archive/signing surfaces are not safe to automate in this closeout. Reuse must stop at redacted contracts and owner evidence gates.",
+      "downstream_owners": [
+        {
+          "issue": "#292",
+          "responsibility": "Represent signing/archive/ASC/payment as pipeline blockers or redacted owner-evidence gates, never as implicit automation."
+        },
+        {
+          "issue": "#294",
+          "responsibility": "EvidencePack records blocker state and redacted manual evidence without leaking certificate, profile, account, or payment details."
+        }
+      ],
+      "blocker_impact": "manual_sensitive_blocker",
+      "can_be_postponed": false,
+      "acceptance_gates": [
+        {
+          "type": "pipeline_gate_required",
+          "gate": "Sensitive gates produce explicit blocker evidence when owner credentials/accounts are unavailable or out of scope."
+        },
+        {
+          "type": "evidence_gate_required",
+          "gate": "Public evidence comments contain no secret-like strings, certificate/profile identifiers, local secret paths, or account/payment details."
+        }
+      ]
+    }
+  ],
+  "closeout_rule": "#299 can close when this artifact and validator are merged to automated-flutter-app-generator main, comments are posted to #299 and #296, and #290 receives a backlink if it remains open/commentable."
+}

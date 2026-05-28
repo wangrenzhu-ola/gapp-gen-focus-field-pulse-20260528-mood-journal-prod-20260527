@@ -1,0 +1,55 @@
+build_output/
+*.apk
+test_output/
+test_output/**/generated/
+test_output/**/.dart_tool/
+test_output/**/.gradle/
+test_output/**/build/
+/feature_inventory.json
+
+# IDE and tool-generated local directories
+.claude/
+.gitnexus/
+.omx/
+.context/
+.worktrees/
+.qoder/
+__pycache__/
+**/__pycache__/
+
+# Flutter project generated artifacts
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+*.iml
+.idea/
+# --- managed by 巨风灵光 source-repo publisher ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.gradle/
+build/
+android/.gradle/
+android/app/build/
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/ephemeral/
+DerivedData/
+*.xcarchive
+*.iml
+*.log
+.env
+.env.*
+local.properties
+key.properties
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+# Generated APKs/material packages are tracked from the delivery pack or release,
+# not as source repository build outputs.
+*.apk
+*.aab

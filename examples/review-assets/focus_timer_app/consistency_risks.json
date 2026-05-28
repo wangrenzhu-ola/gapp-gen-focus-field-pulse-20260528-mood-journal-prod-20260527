@@ -1,0 +1,114 @@
+{
+  "schema_version": "consistency-risks.v1",
+  "verdict": "blocked",
+  "risks": [
+    {
+      "id": "unsupported-feature-claims",
+      "category": "unsupported_feature_claim",
+      "severity": "medium",
+      "claim": "Store and screenshot briefs must not claim unavailable features.",
+      "evidence_ref": "store_listing.md;screenshots/;generated_project",
+      "expected_source": "timer_tracker",
+      "actual_source": "timer ready/running/complete states",
+      "status": "clear",
+      "recommended_action": "Remove unsupported feature claims or implement the claimed feature."
+    },
+    {
+      "id": "screenshot-unimplemented-behavior",
+      "category": "screenshot_unimplemented_behavior",
+      "severity": "medium",
+      "claim": "Screenshot briefs must match generated template states.",
+      "evidence_ref": "screenshots/;generated_project",
+      "expected_source": "timer ready/running/complete states",
+      "actual_source": "timer ready/running/complete states",
+      "status": "clear",
+      "recommended_action": "Regenerate screenshot briefs from actual widget states."
+    },
+    {
+      "id": "generated-project-evidence",
+      "category": "generated_project_evidence",
+      "severity": "blocking",
+      "claim": "Metadata-to-app consistency must use readable generated Flutter project evidence when --project-dir is supplied.",
+      "evidence_ref": "examples/generated/focus_timer_app/lib/main.dart",
+      "expected_source": "readable generated Flutter lib/main.dart or no --project-dir contract",
+      "actual_source": {
+        "status": "ready",
+        "project_dir": "examples/generated/focus_timer_app",
+        "main_dart": "examples/generated/focus_timer_app/lib/main.dart",
+        "signals": [
+          "帮助用户用番茄钟保持专注",
+          "_defaultDuration",
+          "Start",
+          "Pause",
+          "Reset"
+        ],
+        "blockers": []
+      },
+      "status": "clear",
+      "recommended_action": "Provide the correct generated Flutter project directory or regenerate the app before review-assets acceptance."
+    },
+    {
+      "id": "permission-privacy-mismatch",
+      "category": "permission_privacy_mismatch",
+      "severity": "high",
+      "claim": "Privacy copy must reflect requested permissions.",
+      "evidence_ref": "permissions_privacy.md",
+      "expected_source": [],
+      "actual_source": "No account required. No tracking. Minimal data collection.",
+      "status": "clear",
+      "recommended_action": "Align privacy notes with declared permissions and data access."
+    },
+    {
+      "id": "platform-copy-misinformation",
+      "category": "platform_copy_misinformation",
+      "severity": "high",
+      "claim": "Platform copy must match AppSpec platforms.",
+      "evidence_ref": "store_listing.md",
+      "expected_source": [
+        "android"
+      ],
+      "actual_source": [
+        "android"
+      ],
+      "status": "clear",
+      "recommended_action": "Remove App Store/iOS or Google Play/Android references not supported by platforms."
+    },
+    {
+      "id": "legal-url-missing",
+      "category": "legal_url_missing_or_stale",
+      "severity": "blocking",
+      "claim": "Legal and support URLs must be verified or explicitly not applicable.",
+      "evidence_ref": "store_metadata.privacy_policy_url;store_metadata.user_agreement_url;store_metadata.support_url",
+      "expected_source": "verified URLs",
+      "actual_source": {
+        "privacy_policy_url": "",
+        "user_agreement_url": "",
+        "support_url": ""
+      },
+      "status": "blocked",
+      "recommended_action": "Provide verified privacy policy, user agreement, and support URLs."
+    },
+    {
+      "id": "enterprise-kb-unverified",
+      "category": "enterprise_kb_unverified",
+      "severity": "medium",
+      "claim": "Enterprise KB references require source readback before being accepted as evidence.",
+      "evidence_ref": "safety_review.matched_kb_refs",
+      "expected_source": "source-readback verified refs",
+      "actual_source": [],
+      "status": "needs_manual_review",
+      "recommended_action": "Treat KB refs as advisory until fact-source readback succeeds."
+    },
+    {
+      "id": "metadata-field-missing",
+      "category": "metadata_field_missing",
+      "severity": "blocking",
+      "claim": "Required metadata fields must be present for QA/Security review.",
+      "evidence_ref": "metadata_bundle.json",
+      "expected_source": "all required rows ready",
+      "actual_source": "see metadata_bundle.json",
+      "status": "blocked",
+      "recommended_action": "Fill blocked metadata fields or record explicit not-applicable rationale."
+    }
+  ]
+}

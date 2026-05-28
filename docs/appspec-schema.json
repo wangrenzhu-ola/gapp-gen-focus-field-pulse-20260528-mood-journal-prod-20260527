@@ -1,0 +1,192 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Flutter AppSpec",
+  "description": "Structured contract for automated Flutter app generation from natural language intent.",
+  "type": "object",
+  "required": ["version", "name", "app", "pages", "flows", "assets", "store_metadata", "acceptance"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "description": "Internal project identifier (snake_case)."
+    },
+    "app": {
+      "type": "object",
+      "required": ["display_name", "category", "template", "platforms", "bundle_id_hint"],
+      "properties": {
+        "display_name": { "type": "string" },
+        "category": { "type": "string", "enum": ["productivity", "utility", "lifestyle", "health_fitness", "entertainment", "education", "finance", "social", "travel", "food_drink"] },
+        "template": { "type": "string", "enum": ["single_tool_utility", "list_detail", "timer_tracker", "quiz_game", "media_viewer", "form_submit"] },
+        "platforms": { "type": "array", "items": { "type": "string", "enum": ["android", "ios"] }, "minItems": 1 },
+        "bundle_id_hint": { "type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$" }
+      }
+    },
+    "user_value": {
+      "type": "string",
+      "description": "One-sentence description of core value to end user."
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "purpose"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "purpose": { "type": "string" }
+        }
+      }
+    },
+    "flows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "steps"],
+        "properties": {
+          "id": { "type": "string" },
+          "steps": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "data_model": {
+      "type": "object",
+      "description": "Optional data model and persistence requirements.",
+      "properties": {
+        "entities": { "type": "array", "items": { "type": "object" } },
+        "persistence": { "type": "string", "enum": ["none", "local", "remote"] }
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Android/iOS permissions required. Empty array means no permissions."
+    },
+    "assets": {
+      "type": "object",
+      "required": ["icon", "launch_image", "screenshots_min"],
+      "properties": {
+        "icon": { "type": "string", "enum": ["required", "provided"] },
+        "launch_image": { "type": "string", "enum": ["required", "provided"] },
+        "screenshots_min": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "store_metadata": {
+      "type": "object",
+      "required": ["short_description", "privacy_notes"],
+      "properties": {
+        "short_description": { "type": "string", "maxLength": 80 },
+        "privacy_notes": { "type": "string" },
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Store-search keywords traceable to app category and implemented functionality."
+        },
+        "privacy_policy_url": {
+          "type": "string",
+          "description": "Verified privacy policy URL. Missing or empty values become manual-review blockers."
+        },
+        "user_agreement_url": {
+          "type": "string",
+          "description": "Verified terms/user agreement URL. Missing or empty values become manual-review blockers."
+        },
+        "support_url": {
+          "type": "string",
+          "description": "Verified support URL for store review and user support."
+        },
+        "domain_h5_url": {
+          "type": "string",
+          "description": "Optional verified domain/H5 URL when the app depends on a web property."
+        }
+      }
+    },
+    "acceptance": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "Human-readable acceptance criteria for black-box validation."
+    },
+    "visual": {
+      "type": "object",
+      "description": "Optional visual styling hints for product-tier generation.",
+      "properties": {
+        "primary_color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "style": { "type": "string", "enum": ["modern", "classic", "bold"], "default": "modern" }
+      }
+    },
+    "domain": {
+      "type": "object",
+      "description": "Optional domain-specific entities and sample data for rich UI generation.",
+      "properties": {
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "icon"],
+            "properties": {
+              "name": { "type": "string" },
+              "icon": { "type": "string" },
+              "fields": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "sample_data": {
+          "type": "array",
+          "items": { "type": "object" }
+        }
+      }
+    },
+    "safety_review": {
+      "type": "object",
+      "description": "Safety preflight review result from enterprise KB risk scanning.",
+      "required": ["security_review_enabled", "review_mode", "risk_level", "risk_categories", "matched_kb_refs", "required_checks", "manual_review_required", "blockers", "release_decision", "evidence_status"],
+      "properties": {
+        "security_review_enabled": { "type": "boolean" },
+        "review_mode": { "type": "string", "enum": ["full_audit_security_team", "minimum_red_line_only"] },
+        "risk_level": { "type": "string", "enum": ["low", "medium", "high", "unclassified"] },
+        "risk_categories": { "type": "array", "items": { "type": "string" } },
+        "matched_kb_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kb_id", "title", "source_url"],
+            "properties": {
+              "kb_id": { "type": "string" },
+              "title": { "type": "string" },
+              "source_url": { "type": "string" }
+            }
+          }
+        },
+        "required_checks": { "type": "array", "items": { "type": "string" } },
+        "safe_copy_guidance": { "type": "string" },
+        "permission_guidance": { "type": "string" },
+        "store_metadata_guidance": { "type": "string" },
+        "manual_review_required": { "type": "boolean" },
+        "blockers": { "type": "array", "items": { "type": "string" } },
+        "recommendations": { "type": "array", "items": { "type": "string" } },
+        "skip_reason": { "type": "string" },
+        "minimum_red_line_results": { "type": "array", "items": { "type": "object" } },
+        "release_decision": { "type": "string", "enum": ["pass", "pass_with_guidance", "block"] },
+        "high_risk_auto_release_guard": { "type": "boolean" },
+        "evidence_status": { "type": "string" },
+        "kb_source_readback": { "type": "object" }
+      }
+    },
+    "topic_strategy": {
+      "type": "object",
+      "description": "Topic safety strategy emitted before generation.",
+      "required": ["decision", "risk_level", "review_risks", "remediation", "metadata_constraints"],
+      "properties": {
+        "decision": { "type": "string", "enum": ["allow", "rewrite", "reject"] },
+        "risk_level": { "type": "string", "enum": ["low", "medium", "high", "unclassified"] },
+        "review_risks": { "type": "array", "items": { "type": "object" } },
+        "remediation": { "type": "array", "items": { "type": "string" } },
+        "metadata_constraints": { "type": "object" }
+      }
+    }
+  }
+}

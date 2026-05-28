@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "package-profile.v1",
+  "sourceType": "sanitized_sample",
+  "name": "Focus Launch Kit",
+  "description": "A focused launch checklist app for small teams.",
+  "theme": "#1E88E5",
+  "assets": {
+    "logo": "assets/logo.png",
+    "launchImage": "assets/launch.png"
+  },
+  "links": {
+    "privacyPolicy": "https://example.com/privacy",
+    "userAgreement": "https://example.com/terms"
+  },
+  "packageIdentity": {
+    "dartPackageName": "focus_launch_kit"
+  },
+  "additionalFields": {
+    "category": "productivity",
+    "template": "list_detail",
+    "platforms": ["android"],
+    "keywords": ["launch checklist", "focus", "team"],
+    "support_url": "https://example.com/support",
+    "release_notes": "Preserved non-sensitive operator note.",
+    "legacy_script": "should not be executed",
+    "feishu_cookie": "REDACTED_SAMPLE_COOKIE"
+  }
+}

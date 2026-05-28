@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "epic": "wangrenzhu-ola/ai-infra-demand-pool#293",
+  "parent_feature": "wangrenzhu-ola/ai-infra-demand-pool#296",
+  "title": "LearningLoop Case Card / Rule Card / golden replay contract",
+  "scope": "Contract-only design for converting manual A-package diffs into quarantined learning cases, candidate rules, and golden replay evidence. This artifact does not read private repos or change production PackagePipeline behavior.",
+  "source_baseline": {
+    "legacy_repo": "zjyzhj/autoByA",
+    "legacy_commit": "6f5740f8b8611331c7c26d9b53dcfe16a6437359",
+    "supporting_artifacts": [
+      "docs/analysis/issue-299-gap-closeout/gap-closeout.json",
+      "docs/analysis/issue-298-package-pipeline-matrix.md"
+    ]
+  },
+  "safety_boundaries": [
+    "do not ingest private source code into public artifacts",
+    "do not store secrets, signing material, ASC/account state, MFA, payment details, cookies, CSRF tokens, or production package artifacts",
+    "draft and quarantined rules cannot affect production pipeline runs",
+    "manual diffs are summarized by file kind, hunk intent, hashes, and redacted snippets only when explicitly allowed"
+  ],
+  "enums": {
+    "case_status": [
+      "captured",
+      "triaged",
+      "rule_candidate_created",
+      "replay_ready",
+      "closed_no_rule",
+      "archived_sensitive"
+    ],
+    "rule_status": [
+      "draft",
+      "quarantined",
+      "replay_passed",
+      "approved",
+      "deprecated",
+      "rejected"
+    ],
+    "promotion_gate": [
+      "owner_review",
+      "schema_valid",
+      "golden_replay_passed",
+      "counterexamples_reviewed",
+      "production_opt_in_versioned"
+    ],
+    "replay_result": [
+      "pass",
+      "fail",
+      "blocked",
+      "not_run"
+    ]
+  },
+  "case_card_schema": {
+    "required_fields": [
+      "case_id",
+      "source",
+      "diff_summary",
+      "business_intent",
+      "package_context",
+      "observed_problem",
+      "expected_behavior",
+      "sensitive_review",
+      "candidate_rule_refs",
+      "replay_sample_refs",
+      "status"
+    ],
+    "fields": {
+      "case_id": "Stable identifier, e.g. CASE-YYYYMMDD-short-slug.",
+      "source": {
+        "required": [
+          "origin_type",
+          "repository_ref",
+          "commit_or_checkpoint_ref",
+          "operator",
+          "captured_at"
+        ],
+        "notes": "repository_ref may be redacted. commit_or_checkpoint_ref should be a hash or local evidence pointer, not a private code dump."
+      },
+      "diff_summary": {
+        "required": [
+          "file_kinds",
+          "changed_paths_redacted",
+          "hunk_intents",
+          "added_behavior",
+          "removed_behavior",
+          "hashes"
+        ],
+        "notes": "Use path classes and hashes by default; include snippets only if the owner explicitly allows sharing."
+      },
+      "business_intent": "Why the A-package colleague changed the package: product behavior, metadata, asset, StoreKit, platform policy, recovery, or acceptance alignment.",
+      "package_context": "PackageProfile fields, PackagePipeline gate IDs, and EvidencePack sample category relevant to the change.",
+      "observed_problem": "What failed or diverged before the manual diff.",
+      "expected_behavior": "What should happen after applying a generalized rule.",
+      "sensitive_review": {
+        "required": [
+          "classification",
+          "redaction_required",
+          "blocked_reason"
+        ],
+        "allowed_classifications": [
+          "public_contract_only",
+          "private_product_data",
+          "sensitive_manual_blocker"
+        ]
+      },
+      "candidate_rule_refs": "Rule Card IDs derived from this case, initially empty.",
+      "replay_sample_refs": "Golden replay sample IDs that must validate the generalized behavior.",
+      "status": "One of enums.case_status."
+    }
+  },
+  "rule_card_schema": {
+    "required_fields": [
+      "rule_id",
+      "derived_from_cases",
+      "trigger_conditions",
+      "applicability",
+      "action_plan",
+      "non_goals",
+      "counterexamples",
+      "replay_requirements",
+      "promotion_gates",
+      "status",
+      "version"
+    ],
+    "fields": {
+      "rule_id": "Stable identifier, e.g. RULE-PACKAGEPROFILE-ADDITIONAL-FIELDS-001.",
+      "derived_from_cases": "One or more Case Card IDs. A rule without a case remains a design proposal, not a learned rule.",
+      "trigger_conditions": "Typed predicates over PackageProfile fields, PackagePipeline gate outputs, or EvidencePack comparison dimensions.",
+      "applicability": "Target platform, package category, sample category, and excluded sensitive surfaces.",
+      "action_plan": "Deterministic adapter behavior to propose after approval; no direct old-source code replay.",
+      "non_goals": "Explicit surfaces the rule must not touch, especially signing, ASC, payment, MFA, certificates, and real accounts.",
+      "counterexamples": "Cases where the rule should not fire or should emit a blocker.",
+      "replay_requirements": "Golden sample categories, evidence dimensions, expected pass/fail/blocker signals.",
+      "promotion_gates": "All required promotion gates before production opt-in.",
+      "status": "One of enums.rule_status.",
+      "version": "Monotonic semantic or date version; production opt-in must cite an approved version."
+    }
+  },
+  "golden_replay_schema": {
+    "required_fields": [
+      "replay_id",
+      "rule_id",
+      "case_id",
+      "sample_id",
+      "input_contract_refs",
+      "expected_dimensions",
+      "observed_dimensions",
+      "manual_intervention_windows",
+      "result",
+      "blockers"
+    ],
+    "fields": {
+      "replay_id": "Stable replay evidence ID.",
+      "rule_id": "Rule Card under test.",
+      "case_id": "Origin Case Card used for replay traceability.",
+      "sample_id": "EvidencePack golden sample category/sample ID.",
+      "input_contract_refs": "PackageProfile and PackagePipeline contract versions used for replay.",
+      "expected_dimensions": "Comparison dimensions the rule is expected to improve or preserve.",
+      "observed_dimensions": "Observed results or blockers from replay evidence; no fabrication when not run.",
+      "manual_intervention_windows": "Human-only touch windows; machine build/runtime duration is not counted as manual minutes.",
+      "result": "One of enums.replay_result.",
+      "blockers": "Non-secret blocker list for fail/blocked/not_run states."
+    }
+  },
+  "manual_diff_to_rule_flow": [
+    {
+      "step": 1,
+      "name": "capture_case_card",
+      "production_contamination_guard": "Diff metadata is captured outside PackagePipeline execution. Production runs receive no draft rule input."
+    },
+    {
+      "step": 2,
+      "name": "redact_and_triage",
+      "production_contamination_guard": "Sensitive or private code remains archived_sensitive; only redacted intent and hashes may enter shared contracts."
+    },
+    {
+      "step": 3,
+      "name": "extract_rule_candidate",
+      "production_contamination_guard": "Rule Card status starts as draft/quarantined and cannot be selected by default pipeline config."
+    },
+    {
+      "step": 4,
+      "name": "attach_counterexamples_and_replay_samples",
+      "production_contamination_guard": "Candidate rules without counterexamples and replay requirements remain blocked from approval."
+    },
+    {
+      "step": 5,
+      "name": "run_golden_replay_or_record_blocker",
+      "production_contamination_guard": "Replay uses designated EvidencePack samples and redacted fixtures, not live customer repos or production packages."
+    },
+    {
+      "step": 6,
+      "name": "owner_approval_and_versioned_opt_in",
+      "production_contamination_guard": "Only approved, versioned rules can be explicitly referenced by a future PackagePipeline run. No ambient learning auto-activation."
+    }
+  ],
+  "acceptance_gates": [
+    "Case Card schema records source, diff summary, business intent, sensitive review, and replay refs without private code dumps.",
+    "Rule Card schema records trigger, action, non-goals, counterexamples, replay requirements, promotion gates, status, and version.",
+    "Golden replay schema records expected vs observed dimensions and blockers without inventing evidence.",
+    "Manual diffs become production behavior only through approved, versioned, opt-in rules after replay passes."
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "schema_version": "metadata-bundle.v1",
+  "verdict": "blocked",
+  "rows": [
+    {
+      "field": "app_display_name",
+      "value": "帮助用户用番茄钟保持专注",
+      "source": "appspec",
+      "source_ref": "app.display_name",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "ready",
+      "blockers": []
+    },
+    {
+      "field": "internal_slug",
+      "value": "帮助用户用番茄钟保持专注",
+      "source": "appspec",
+      "source_ref": "name",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "ready",
+      "blockers": []
+    },
+    {
+      "field": "bundle_id_hint",
+      "value": "com.example.帮助用户用番茄钟保持专注",
+      "source": "appspec",
+      "source_ref": "app.bundle_id_hint",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "ready",
+      "blockers": []
+    },
+    {
+      "field": "category",
+      "value": "productivity",
+      "source": "appspec",
+      "source_ref": "app.category",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "ready",
+      "blockers": []
+    },
+    {
+      "field": "template",
+      "value": "timer_tracker",
+      "source": "appspec",
+      "source_ref": "app.template",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "ready",
+      "blockers": []
+    },
+    {
+      "field": "platforms",
+      "value": [
+        "android"
+      ],
+      "source": "appspec",
+      "source_ref": "app.platforms",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "ready",
+      "blockers": []
+    },
+    {
+      "field": "short_description",
+      "value": "帮助用户用番茄钟保持专注",
+      "source": "appspec",
+      "source_ref": "store_metadata.short_description",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "ready",
+      "blockers": []
+    },
+    {
+      "field": "long_description",
+      "value": "store_listing.md",
+      "source": "review_asset",
+      "source_ref": "store_listing.md",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "ready",
+      "blockers": []
+    },
+    {
+      "field": "keywords",
+      "value": [
+        "productivity",
+        "utility",
+        "flutter"
+      ],
+      "source": "appspec",
+      "source_ref": "store_metadata.keywords",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "ready",
+      "blockers": []
+    },
+    {
+      "field": "privacy_notes",
+      "value": "No account required. No tracking. Minimal data collection.",
+      "source": "appspec",
+      "source_ref": "store_metadata.privacy_notes",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "ready",
+      "blockers": []
+    },
+    {
+      "field": "permissions",
+      "value": [],
+      "source": "appspec",
+      "source_ref": "permissions",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "ready",
+      "blockers": []
+    },
+    {
+      "field": "icon_status",
+      "value": "required",
+      "source": "appspec",
+      "source_ref": "assets.icon",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "needs_manual_review",
+      "blockers": [
+        "Icon spec generated; actual image asset still requires generation/readback."
+      ]
+    },
+    {
+      "field": "launch_image_status",
+      "value": "required",
+      "source": "appspec",
+      "source_ref": "assets.launch_image",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "needs_manual_review",
+      "blockers": [
+        "Launch image spec generated; actual image asset still requires generation/readback."
+      ]
+    },
+    {
+      "field": "screenshots_status",
+      "value": "briefs_generated",
+      "source": "review_asset",
+      "source_ref": "screenshots/scene_01.md",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "needs_manual_review",
+      "blockers": [
+        "Screenshot briefs generated; actual screenshots require device/emulator capture."
+      ]
+    },
+    {
+      "field": "sdk_package_metadata",
+      "value": "Flutter framework only; no third-party SDKs declared",
+      "source": "derived",
+      "source_ref": "permissions_privacy.md",
+      "evidence_status": "generated_from_spec",
+      "reviewer_status": "ready",
+      "blockers": []
+    },
+    {
+      "field": "matched_kb_refs",
+      "value": [],
+      "source": "missing",
+      "source_ref": "safety_review.matched_kb_refs",
+      "evidence_status": "missing",
+      "reviewer_status": "needs_manual_review",
+      "blockers": [
+        "Enterprise KB refs must be source-readback verified before acceptance."
+      ]
+    },
+    {
+      "field": "privacy_policy_url",
+      "value": "",
+      "source": "missing",
+      "source_ref": "store_metadata.privacy_policy_url",
+      "evidence_status": "missing",
+      "reviewer_status": "blocked",
+      "blockers": [
+        "Missing verified URL; provide a real source before QA/Security signoff."
+      ]
+    },
+    {
+      "field": "user_agreement_url",
+      "value": "",
+      "source": "missing",
+      "source_ref": "store_metadata.user_agreement_url",
+      "evidence_status": "missing",
+      "reviewer_status": "blocked",
+      "blockers": [
+        "Missing verified URL; provide a real source before QA/Security signoff."
+      ]
+    },
+    {
+      "field": "support_url",
+      "value": "",
+      "source": "missing",
+      "source_ref": "store_metadata.support_url",
+      "evidence_status": "missing",
+      "reviewer_status": "blocked",
+      "blockers": [
+        "Missing verified URL; provide a real source before QA/Security signoff."
+      ]
+    },
+    {
+      "field": "domain_h5_url",
+      "value": "",
+      "source": "missing",
+      "source_ref": "store_metadata.domain_h5_url",
+      "evidence_status": "not_applicable",
+      "reviewer_status": "not_applicable",
+      "blockers": [
+        "No domain/H5 URL declared; acceptable only when not applicable to this app."
+      ]
+    }
+  ],
+  "blockers": [
+    "Enterprise KB refs must be source-readback verified before acceptance.",
+    "Missing verified URL; provide a real source before QA/Security signoff.",
+    "Missing verified URL; provide a real source before QA/Security signoff.",
+    "Missing verified URL; provide a real source before QA/Security signoff."
+  ]
+}
